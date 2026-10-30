@@ -1,0 +1,582 @@
+# Product Requirements Document (PRD)
+# JobFlow Tracker — Dashboard Interaktif Pelacakan Lamaran Kerja
+
+| | |
+|---|---|
+| **Nama Produk** | JobFlow Tracker |
+
+
+## 1. Latar Belakang & Tujuan Produk
+
+### 1.1 Latar Belakang
+Job seeker yang melamar dalam volume besar (puluhan hingga ratusan lamaran) kesulitan memantau status, deadline, dan efektivitas setiap sumber lamaran (platform) secara manual menggunakan spreadsheet biasa. Tidak ada insight yang membantu mereka mengambil keputusan strategis: platform mana yang paling efektif, tahap mana yang menjadi bottleneck, dan lamaran mana yang butuh tindakan segera.
+
+### 1.2 Tujuan Produk
+Membangun web dashboard interaktif yang:
+1. Melacak seluruh siklus hidup lamaran kerja (dari *Prepare* hingga *Done/Offer/Rejected*) dalam satu tabel terpusat yang dapat diolah (CRUD).
+2. Menyajikan **ringkasan performa** dan **visualisasi data** yang jelas dan profesional.
+3. Memberikan **insight real-time** yang actionable, membantu job seeker menentukan *next step* secara strategis dan terarah (misalnya: platform mana yang paling powerful, tahap mana yang menjadi bottleneck, lamaran mana yang deadline-nya mendesak).
+4. Nyaman digunakan di berbagai perangkat (desktop & mobile) dan mendukung dwibahasa (Indonesia/Inggris).
+
+### 1.3 Target Pengguna
+- Job seeker aktif yang melamar ke banyak perusahaan secara paralel (fresh graduate, career switcher, profesional yang sedang mencari peluang baru).
+- Pengguna yang terbiasa dengan spreadsheet tapi butuh alat yang lebih visual, otomatis, dan insightful.
+
+### 1.4 Referensi Terlampir
+- **Struktur data**: `JOOLO_500_Job_Tracker.csv` — 500 baris data lamaran dengan kolom: `no, company, role, status, process, deadline, source, link, file, notes`.
+- **Wireframe 1**: Desktop dashboard — layout lengkap (summary cards → charts → insight → tabel).
+- **Wireframe 2**: Mode tabel dengan fitur *hide column* (ikon mata tercoret) dan kontrol sort/filter per kolom.
+
+---
+
+## 2. Struktur Data (Data Model)
+
+Berdasarkan file CSV terlampir (500 baris data), berikut skema data lamaran kerja:
+
+| Kolom | Tipe Data | Deskripsi | Contoh Nilai |
+|---|---|---|---|
+| `no` | Integer (auto) | Nomor urut/ID unik lamaran | 1, 2, 3, ... |
+| `company` | String | Nama perusahaan | "PT Telkom Indonesia (Persero) Tbk" |
+| `role` | String | Posisi yang dilamar | "Digital Marketing" |
+| `status` | Enum | Status utama lamaran (lihat 2.1) | "In Progress" |
+| `process` | Enum | Tahapan proses detail (lihat 2.2) | "CV Screening" |
+| `deadline` | Date (YYYY-MM-DD) | Batas waktu tindak lanjut/tahap berikutnya | "2026-09-25" |
+| `source` | Enum | Platform sumber lamaran (lihat 2.3) | "LinkedIn" |
+| `link` | URL | Tautan ke lowongan/portal lamaran | "https://example.com/job/1" |
+| `file` | String (filename) | Nama file lampiran (CV/dokumen) | "Job_001_USR-001.pdf" |
+| `notes` | String (free text) | Catatan bebas milik pengguna | "Waiting for recruiter update" |
+
+### 2.1 Nilai `status` (6 kategori)
+`Prepare` · `Applied` · `In Progress` · `Offer` · `Done` · `Rejected`
+
+Mapping label tampilan (sesuai wireframe Bahasa Indonesia):
+| Value data | Label ID | Label EN | Warna badge |
+|---|---|---|---|
+| Prepare | Persiapan | Prepare | Kuning/Oranye |
+| Applied | Dilamar | Applied | Biru |
+| In Progress | Dalam Proses | In Progress | Ungu |
+| Offer | Penawaran | Offer | Hijau muda |
+| Done | Diterima | Hired/Done | Hijau |
+| Rejected | Ditolak | Rejected | Merah |
+
+### 2.2 Nilai `process` (10 tahapan pipeline)
+`Administration` → `CV Screening` → `Assessment` → `FGD/LGD` → `Case Study` → `User Interview` → `HR Interview` → `Final Interview` → `Offering` → `Hired`
+
+*(Urutan ini merepresentasikan corong/funnel pipeline lamaran dari awal hingga akhir, digunakan pada chart "Pipeline Proses Lamaran".)*
+
+### 2.3 Nilai `source` (9 platform)
+`Instagram` · `LinkedIn` · `Jobstreet` · `Kalibrr` · `Talentics` · `Deals` · `Glints` · `Company Web` · `Other`
+
+### 2.4 Field Turunan (Computed, tidak disimpan di data mentah)
+- **Urgency bucket** (dihitung dari `deadline` vs tanggal hari ini): `Terlambat (Overdue)` / `Hari ini (Due Today)` / `3 Hari ke Depan` / `7 Hari ke Depan` / `8-30 Hari` / `31+ Hari`.
+- **% Positif** per platform: proporsi lamaran dengan status akhir positif (`Offer` + `Done`) terhadap total lamaran dari platform tersebut.
+- **Skor Daya** per platform: skor komposit efektivitas platform (kombinasi % positif, kecepatan proses, dan volume) — formula detail di bagian 5.4.
+
+---
+
+## 3. Prinsip Desain & Layout
+
+### 3.1 Prinsip Umum
+- **Responsive**: layout menyesuaikan otomatis untuk desktop (≥1024px), tablet (768–1023px), dan mobile (<768px), plus toggle manual "mode tampilan Desktop/Mobile" seperti pada ikon 🖥️/📱 di header wireframe.
+- **Clean & Professional**: whitespace cukup, grid card konsisten, tipografi jelas dengan hierarki (judul kecil abu-abu di atas angka besar), warna aksen ungu (`#6C5CE7`-family) sebagai identitas brand JobFlow Tracker, mendukung mode gelap (dark mode) via toggle ikon bulan.
+- **Tombol mudah ditemukan**: seluruh call-to-action utama (Tambah Lamaran, Filter, Konversi, Integrate, Convert) menggunakan tombol solid berwarna kontras (ungu primer) di posisi kanan atas, konsisten di setiap section.
+- **Urutan halaman (top → bottom)**, sesuai requirement eksplisit:
+  1. Header (logo, judul, kontrol global: dark mode, bahasa, mode tampilan, profil)
+  2. Ringkasan Performa (Summary Cards)
+  3. Professional Dashboard Charts
+  4. Insight Real-time
+  5. CRUD Table & Modal (Daftar Lamaran Kerja)
+
+### 3.2 Referensi Wireframe
+- **Wireframe 1 (Desktop full dashboard)** menjadi acuan utama struktur & urutan komponen.
+- **Wireframe 2 (Table + Hide Mode)** menjadi acuan untuk:
+  - Ikon "mata tercoret" (👁️‍🗨️ dengan garis) di sebelah judul "Ringkasan performa" → toggle untuk **collapse/hide seluruh section di atas tabel** (summary cards, charts, insight), sehingga pengguna fokus penuh ke tabel kerja saat mode aktif.
+  - Header kolom tabel dengan ikon sort (▾) dan garis merah kecil (indikator kolom dapat di-drag/di-resize atau menandakan kolom wajib) di setiap kolom.
+  - Tombol `Integrate` dan `Convert` tambahan di atas tabel saat mode hide aktif.
+  - Dropdown inline per baris untuk `status` dan `process` (quick-edit langsung dari tabel tanpa membuka modal).
+
+---
+
+## 4. Fitur Produk (Functional Requirements)
+
+### 4.1 Header & Kontrol Global
+| Fitur | Deskripsi |
+|---|---|
+| Logo & Judul | "JobFlow Tracker" + tagline dinamis sesuai bahasa aktif |
+| Toggle Dark/Light Mode | Ikon bulan, switch tema gelap/terang, preferensi tersimpan di local state |
+| **Toggle Bahasa (ID/EN)** | Dropdown bendera 🇮🇩/🇬🇧 (default: 🇮🇩 Bahasa Indonesia). Lihat detail lengkap di bagian 6. |
+| Toggle Mode Tampilan | Ikon 🖥️ (Desktop) / 📱 (Mobile) — memaksa layout preview ke mode tertentu tanpa perlu resize browser |
+| Profil Pengguna | Avatar + inisial (contoh: "SP"), dropdown menuju Pengaturan Akun, Preferensi, dan Logout |
+| Jam Realtime | Menampilkan "Realtime · HH:mm" yang update tiap menit, sebagai indikator data live |
+| Toggle Hide/Collapse Ringkasan | Ikon mata-tercoret di sebelah judul "Ringkasan performa"; saat aktif, menyembunyikan Summary Cards + Charts + Insight, tabel naik ke atas untuk fokus kerja penuh |
+
+### 4.2 Ringkasan Performa (Summary Cards)
+Baris kartu ringkas berisi 5 kartu:
+
+| Kartu | Sumber Data | Perhitungan |
+|---|---|---|
+| **Total Lamaran** | Seluruh data | `COUNT(*)` seluruh baris + badge % perubahan vs bulan lalu |
+| **Dalam Persiapan** | `status = Prepare` | `COUNT(status='Prepare')` |
+| **Dilamar** | `status = Applied` | `COUNT(status='Applied')` |
+| **Dalam Proses** | `status = In Progress` | `COUNT(status='In Progress')` |
+| **Kustom** | Pilihan pengguna | Dropdown selector di dalam kartu memungkinkan pengguna memilih salah satu dari `Done`, `Offer`, atau `Rejected`; angka & label kartu berubah sesuai pilihan |
+
+**Spesifikasi kartu:**
+- Setiap kartu menampilkan: ikon bertema warna, label kategori, angka besar (bold), badge tren (↑/↓ persentase dibanding bulan lalu), dan sub-label konteks (mis. "Semua pipeline", "Perlu diproses", "Sudah dikirim").
+- Kartu **Kustom** wajib memiliki dropdown/select internal (tidak butuh modal terpisah) agar pengguna bisa mengganti kategori yang dipantau secara instan.
+- Klik pada kartu (opsional, nice-to-have) dapat memicu filter otomatis pada tabel di bawah sesuai kategori kartu tersebut.
+
+### 4.3 Professional Dashboard Charts
+Dua chart utama berdampingan (2-column grid di desktop, stack vertikal di mobile):
+
+#### A. Tren Batas Waktu Lamaran (Horizontal Bar Chart)
+- **Tipe**: Horizontal bar chart, urutan bar **dari bawah ke atas**: `31+ Hari` → `8-30 Hari` → `7 Hari ke Depan` → `3 Hari ke Depan` → `Hari ini` → `Terlambat` (Terlambat berada di posisi **paling atas** agar prioritas tertinggi langsung terlihat).
+- **Data**: dihitung dari selisih `deadline − tanggal hari ini` untuk setiap baris, dikelompokkan ke 6 bucket urgensi (lihat 2.4).
+- **Visual**: gradasi warna dari merah (Terlambat) → oranye (Hari ini) → biru (3/7 hari) → biru muda/ungu (8-30 hari, 31+ hari), agar prioritas urgensi terbaca secara warna.
+- **Interaksi**: hover menampilkan tooltip jumlah pasti; klik pada bar memfilter tabel di bawah sesuai bucket yang diklik; tombol "Lihat detail" membuka modal/halaman rincian daftar lamaran dalam bucket tersebut.
+
+#### B. Sumber × Status Lamaran (Combo/Stacked Chart)
+- **Tipe**: Combo chart — sumbu horizontal (X) = `source` (9 platform), sumbu vertikal (Y) = jumlah lamaran; ditampilkan sebagai **stacked bar chart** dengan segmen warna berbeda untuk tiap tahap `process`/status (Dilamar, Screening, Asesmen, FGD/LGD, Studi Kasus, Wawancara User, Wawancara Akhir, Penawaran, Ditolak), sesuai legenda pada wireframe.
+- **Tujuan**: memperlihatkan platform mana yang menghasilkan volume lamaran terbanyak sekaligus komposisi tahap prosesnya — sehingga pengguna tahu platform mana yang "powerful" (bukan sekadar banyak lamaran, tapi juga progres optimal ke tahap lanjut).
+- **Kontrol tambahan**: dropdown filter "500 lamaran" (bisa filter periode/jumlah data yang ditampilkan, mis. 30 hari terakhir, 90 hari terakhir, semua data).
+- **Interaksi**: hover per segmen menampilkan tooltip (source, tahap, jumlah); klik segmen memfilter tabel.
+
+#### C. Efektivitas Platform (Tabel Ranking)
+Tabel horizontal di bawah kiri berisi ranking 9 platform:
+
+| Kolom | Deskripsi |
+|---|---|
+| # | Ranking berdasarkan Skor Daya (tertinggi ke terendah) |
+| Platform | Nama + ikon platform |
+| Jumlah Lamaran | Total lamaran dari platform tsb |
+| % Positif | `(Offer + Done) / Total lamaran platform × 100%` |
+| Progress | Progress bar visual dari % Positif |
+| Skor Daya | Skor komposit 0–100 (lihat formula 5.4) + badge tren ↑/↓ |
+
+#### D. Pipeline Proses Lamaran (Vertical/Horizontal Funnel Bar Chart)
+- Bar chart horizontal menampilkan jumlah lamaran pada tiap tahap `process` (10 tahap, urutan sesuai funnel di 2.2).
+- **Insight Bottleneck otomatis**: sistem menghitung tahap dengan drop-off terbesar (selisih jumlah terbesar antar 2 tahap berurutan) dan menampilkan kartu highlight "Bottleneck terbesar" berisi nama tahap, jumlah lamaran macet, dan % penurunan konversi ke tahap berikutnya.
+
+### 4.4 Insight Real-time
+Tiga kartu insight otomatis (auto-generated dari data, refresh via tombol "Perbarui" atau otomatis tiap sesi):
+
+| Kartu | Logika |
+|---|---|
+| **Prioritas Tinggi — Deadline Terlewat** | `COUNT(deadline < today AND status NOT IN ('Done','Rejected'))`; pesan mendorong follow-up/reschedule segera |
+| **7 Hari Berikutnya — Lamaran Perlu Perhatian** | `COUNT(deadline BETWEEN today AND today+7 hari)`; menampilkan nama 1–2 perusahaan dengan deadline terdekat sebagai contoh konkret pada teks insight |
+| **Strategic Signal** | Insight dinamis: menyoroti tahap `process` dengan volume/bottleneck tertinggi dan `source` dengan kontribusi lamaran terbanyak pada tahap tsb, memberi rekomendasi fokus strategi |
+
+Ditambah **kutipan motivasi** (quote card) di bawah insight, dapat dirotasi dari kumpulan kutipan tentang karier/konsistensi.
+
+### 4.5 CRUD Table & Modal — "Daftar Lamaran Kerja"
+Tabel utama menampilkan seluruh 500+ baris data lamaran dengan fitur berikut:
+
+**Kolom tabel** (urut sesuai data): `Perusahaan (company)`, `Posisi (role)`, `Status`, `Tahapan (process)`, `Deadline`, `Sumber (source)`, `Link`, `File`, `Catatan (notes)`, `Aksi`.
+
+**Fitur wajib per komponen:**
+
+1. **Search bar** — pencarian real-time (debounced) pada kolom `company`, `role`, dan `source` sekaligus (placeholder: "Cari perusahaan, posisi, atau sumber...").
+2. **Filter** — dropdown filter kombinasi untuk `status` dan `source` (multi-select), plus filter rentang `deadline` (date range picker).
+3. **Sort per kolom** — klik header kolom (ikon ▾/▴) untuk sort ascending/descending; mendukung sort pada kolom teks (alfabetis), tanggal (kronologis), dan status (urutan pipeline logis).
+4. **Filter per kolom** — ikon filter pada tiap header kolom (mis. filter `status` hanya menampilkan checklist nilai enum yang relevan; filter `deadline` menampilkan date-range).
+5. **Mode Hide per Kolom** — tombol "Kolom" atau ikon ⚙️ di header tabel membuka panel checklist untuk show/hide kolom tertentu (mis. sembunyikan `Link` dan `File` agar tabel lebih ringkas di layar kecil); preferensi kolom tersimpan di local state.
+6. **Quick-edit inline** — dropdown langsung pada sel `status` dan `process` di dalam tabel (tanpa membuka modal) untuk update cepat, sesuai wireframe 2.
+7. **Tombol Tambah Lamaran** — membuka **Modal Tambah** dengan form seluruh field (`company`, `role`, `status`, `process`, `deadline`, `source`, `link`, `file` upload, `notes`); validasi wajib isi minimal `company`, `role`, `status`, `deadline`.
+8. **Aksi per baris (⋮ menu)** — `Edit` (membuka Modal Edit pre-filled), `Hapus` (konfirmasi dialog sebelum hapus), `Duplikat` (opsional), `Lihat detail`.
+9. **Modal Edit** — form sama seperti Tambah, pre-filled dari data baris terpilih; simpan perubahan memanggil Server Action `updateApplication()` (Prisma → Neon) dan memicu revalidasi seluruh chart/summary secara reaktif.
+10. **Modal Hapus (Konfirmasi)** — dialog konfirmasi sebelum penghapusan permanen dari state.
+11. **Tombol "Konversi"** — ekspor data tabel (atau hasil filter aktif) ke format CSV/Excel untuk backup/share.
+12. **Tombol "Integrate"** *(mode hide table)* — placeholder untuk integrasi masa depan (mis. sinkronisasi dengan job board API); untuk MVP cukup tampil sebagai tombol non-aktif/"coming soon".
+13. **Pagination** — navigasi halaman (mis. "Halaman 1 dari 50", 10 baris/halaman default, dapat diubah jumlah baris per halaman).
+14. **State & Data Persistence** — data lamaran disimpan permanen di database **Neon (PostgreSQL)** melalui **Prisma ORM**; operasi Tambah/Edit/Hapus dijalankan via Next.js Server Actions yang langsung menulis ke database dan me-revalidasi halaman. Sort, filter, search, dan hide-column dapat diproses di sisi client (state UI sementara via `@tanstack/react-table`) untuk data yang sudah termuat, sehingga tetap terasa instan tanpa reload — namun sumber data utamanya selalu database, bukan sekadar state sesi browser.
+
+---
+
+## 5. Spesifikasi Teknis Perhitungan (Business Logic)
+
+### 5.1 Bucket Urgensi Deadline
+```
+selisihHari = deadline - tanggalHariIni (dalam hari)
+
+Terlambat      : selisihHari < 0
+Hari ini       : selisihHari = 0
+3 Hari ke Depan: 1 <= selisihHari <= 3
+7 Hari ke Depan: 4 <= selisihHari <= 7
+8-30 Hari      : 8 <= selisihHari <= 30
+31+ Hari       : selisihHari > 30
+```
+
+### 5.2 % Perubahan (Trend Badge) pada Summary Cards
+Dihitung dengan membandingkan jumlah data pada periode berjalan (30 hari terakhir) vs periode sebelumnya (30 hari sebelum itu), menggunakan field `deadline` atau timestamp entri sebagai acuan periode. *(Catatan: karena dataset tidak memiliki timestamp "tanggal dibuat", implementasi awal dapat menggunakan data simulasi/estimasi tren atau menambahkan field `created_at` opsional pada versi berikutnya.)*
+
+### 5.3 % Positif per Platform
+```
+%Positif = (COUNT(status='Offer') + COUNT(status='Done')) / COUNT(total lamaran platform) × 100%
+```
+
+### 5.4 Skor Daya (Platform Power Score) — Formula Komposit
+```
+SkorDaya = (0.5 × %Positif) + (0.3 × %ProgresLanjut) + (0.2 × NormalisasiVolume)
+
+di mana:
+%ProgresLanjut   = proporsi lamaran platform yang mencapai tahap ≥ "User Interview"
+NormalisasiVolume = (volume platform / volume platform tertinggi) × 100
+```
+*(Bobot dapat disesuaikan pada tahap development lanjutan bersama tim data/product.)*
+
+### 5.5 Bottleneck Pipeline
+```
+Untuk setiap pasangan tahap berurutan (Ti, Ti+1):
+  DropOff(Ti→Ti+1) = Jumlah(Ti) - Jumlah(Ti+1)
+  %Konversi = Jumlah(Ti+1) / Jumlah(Ti) × 100%
+
+Bottleneck terbesar = tahap Ti dengan DropOff tertinggi
+```
+
+---
+
+## 6. Fitur Multibahasa (i18n)
+
+### 6.1 Ketentuan
+- **Default sistem**: Bahasa Indonesia (seluruh teks UI awal dimuat dalam Bahasa Indonesia).
+- **Toggle** di header (dropdown 🇮🇩/🇬🇧) mengalihkan seluruh teks antarmuka ke **Bahasa Inggris** saat dipilih, dan sebaliknya.
+
+### 6.2 Cakupan Elemen yang Diterjemahkan
+Saat toggle bahasa diklik, **seluruh** elemen berikut wajib berubah bahasa:
+- Judul & tagline header
+- Label & sub-label seluruh **Summary Cards** (termasuk opsi dropdown kartu Kustom)
+- Judul, label sumbu, legenda, dan tooltip pada **seluruh Chart** (Tren Batas Waktu, Sumber × Status, Efektivitas Platform, Pipeline Proses)
+- Judul kolom tabel ranking Efektivitas Platform
+- Judul, teks, dan label pada **Insight Real-time** (termasuk teks dinamis seperti nama bucket, rekomendasi strategi)
+- Label tombol & ikon (Filter, Konversi, Tambah Lamaran, Lihat detail, Perbarui, Integrate, Convert, dll.)
+- Header kolom tabel utama (`Perusahaan`, `Posisi`, `Status`, `Tahapan`, `Deadline`, `Sumber`, `Link`, `File`, `Catatan`, `Aksi`)
+- Label pada Modal Tambah/Edit/Hapus (nama field, tombol Simpan/Batal, pesan validasi)
+- Nilai enum tampilan (`status`, `process`) — mis. "Dilamar" ↔ "Applied", "Screening CV" ↔ "CV Screening" — menggunakan mapping label sesuai tabel 2.1
+
+### 6.3 Pengecualian (TIDAK diterjemahkan)
+- **Isi data pada tabel yang diinput oleh pengguna**: nilai `company`, `role`, `link`, `file`, dan `notes` tetap ditampilkan **apa adanya sesuai input pengguna**, tidak diterjemahkan otomatis oleh sistem — karena merupakan data faktual/personal, bukan teks UI.
+- Nilai enum `status`, `process`, dan `source` pada isi tabel tetap mengikuti mapping label (6.2) karena termasuk elemen UI kategori tetap, bukan teks bebas input pengguna.
+
+### 6.4 Implementasi Teknis
+- Gunakan struktur **key-value translation dictionary** (mis. `id.json` dan `en.json`) terpisah dari data lamaran.
+- Seluruh komponen UI (cards, chart labels, insight text templates, table headers, modal) mengambil teks dari dictionary aktif berdasarkan state bahasa global, bukan hardcoded string.
+- Insight Real-time yang bersifat dinamis (menyisipkan nama perusahaan/platform) menggunakan template string, contoh:
+  - ID: `"Prioritaskan perusahaan untuk {company1} dan {company2}."`
+  - EN: `"Prioritize applications for {company1} and {company2}."`
+  - Nama perusahaan (`{company1}`, `{company2}`) diambil langsung dari data pengguna dan **tidak diterjemahkan**.
+
+---
+
+## 7. Fitur Responsive & Mode Tampilan
+
+### 7.1 Breakpoint
+| Mode | Lebar Layar | Perilaku |
+|---|---|---|
+| Desktop | ≥ 1024px | Grid multi-kolom penuh (5 summary card sejajar, 2 chart berdampingan, tabel lebar penuh) |
+| Tablet | 768–1023px | Summary card 2–3 kolom wrap, chart stack vertikal, tabel dengan horizontal scroll |
+| Mobile | < 768px | Semua elemen stack 1 kolom, summary card jadi carousel/scroll horizontal, tabel jadi card-list per baris atau scroll horizontal dengan kolom penting saja (rekomendasi: default hide kolom `Link`, `File` di mobile) |
+
+### 7.2 Toggle Mode Manual (🖥️/📱)
+- Ikon di header memungkinkan pengguna **memaksa preview** tampilan Desktop atau Mobile terlepas dari ukuran layar aktual browser — berguna untuk pengecekan tampilan atau preferensi personal pengguna di layar besar yang ingin tampilan ringkas ala mobile.
+
+### 7.3 Mode Hide (Ikon Mata Tercoret)
+Sesuai Wireframe 2:
+- Ikon mata-tercoret di sebelah judul "Ringkasan performa" adalah **toggle collapse** untuk seluruh section di atas tabel (Summary Cards + Charts + Insight Real-time).
+- Saat **aktif (hidden)**: layout menampilkan header ringkas + langsung tabel "Daftar Lamaran Kerja" dalam ukuran penuh layar, cocok untuk sesi kerja fokus input/edit data massal.
+- Saat **non-aktif (visible)**: kembali ke tampilan lengkap sesuai Wireframe 1.
+- State toggle ini tersimpan di local state/preferensi browser pengguna.
+
+---
+
+## 8. Technology Stack
+
+### 8.1 Framework & Core
+| Layer | Teknologi | Keterangan |
+|---|---|---|
+| **Framework** | **Next.js 14+ (App Router)** | React framework, mendukung Server Components, Server Actions, routing berbasis folder, optimasi bawaan (image, font, code-splitting) |
+| **Bahasa** | **TypeScript** | Type-safety end-to-end — dari schema database (Prisma) hingga komponen UI (`Lamaran`, `Status`, `Process`, `Source`) |
+| **Database** | **Neon (Serverless PostgreSQL)** | Database utama, menyimpan seluruh data lamaran secara persisten (menggantikan penyimpanan lokal/sesi); mendukung autoscaling & branching database untuk kebutuhan preview/staging |
+| **ORM** | **Prisma ORM** | Lapisan akses data antara Next.js dan Neon — mendefinisikan schema (`schema.prisma`), migrasi database, dan query yang type-safe langsung dari Server Components/Server Actions |
+| **Package Manager** | pnpm / npm | Sesuai preferensi tim dev |
+| **Deployment** | **Vercel** | Hosting & CI/CD untuk aplikasi Next.js, terintegrasi native dengan Neon (Vercel–Neon integration) untuk environment variable & connection pooling otomatis; setiap PR mendapat preview deployment dengan database branch terpisah (opsional, memanfaatkan fitur branching Neon) |
+
+### 8.2 Styling
+| Teknologi | Fungsi |
+|---|---|
+| **Tailwind CSS** | Utility-first styling, dipakai untuk seluruh layout, spacing, warna, responsive breakpoint |
+| **shadcn/ui** | Komponen UI dasar (Button, Dropdown, Dialog/Modal, Select, Input, Table, Tabs, Tooltip, Badge) — accessible, mudah dikustom warnanya sesuai design system JobFlow Tracker |
+| **tailwind-merge** + **clsx (cn utility)** | Menggabungkan className secara aman & konsisten pada komponen reusable |
+| **tailwindcss-animate** | Animasi transisi halus (hover, modal open/close, collapse mode-hide) |
+| **CSS Variables (HSL tokens)** | Untuk mendukung dark/light mode secara dinamis tanpa duplikasi style |
+
+### 8.3 Database & Data Layer (Prisma + Neon)
+
+**Arsitektur akses data:**
+```
+Client (React Components)
+   ↓  fetch / Server Action
+Next.js Server Components & Server Actions / API Route
+   ↓  Prisma Client (query type-safe)
+Prisma ORM
+   ↓  koneksi pooled (via Prisma Accelerate / Neon connection pooling)
+Neon — Serverless PostgreSQL
+```
+
+**Skema database (ringkas, `prisma/schema.prisma`):**
+```prisma
+model Application {
+  id        String   @id @default(cuid())
+  company   String
+  role      String
+  status    Status
+  process   Process
+  deadline  DateTime
+  source    Source
+  link      String?
+  file      String?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Status {
+  Prepare
+  Applied
+  InProgress
+  Offer
+  Done
+  Rejected
+}
+
+enum Process {
+  Administration
+  CVScreening
+  Assessment
+  FGDLGD
+  CaseStudy
+  UserInterview
+  HRInterview
+  FinalInterview
+  Offering
+  Hired
+}
+
+enum Source {
+  Instagram
+  LinkedIn
+  Jobstreet
+  Kalibrr
+  Talentics
+  Deals
+  Glints
+  CompanyWeb
+  Other
+}
+```
+*(Field `createdAt` ditambahkan agar perhitungan badge tren % perubahan pada Summary Cards — lihat Bagian 5.2 — dapat dihitung akurat dari histori data sesungguhnya, bukan simulasi.)*
+
+**Alur CRUD dengan Prisma:**
+| Operasi UI | Implementasi |
+|---|---|
+| Tampilkan tabel/chart/summary | Server Component memanggil `prisma.application.findMany()` saat render awal (data selalu fresh dari database) |
+| Tambah Lamaran (Modal) | Server Action `createApplication()` → `prisma.application.create()` → revalidasi halaman (`revalidatePath`) |
+| Edit / quick-edit inline | Server Action `updateApplication(id, data)` → `prisma.application.update()` |
+| Hapus | Server Action `deleteApplication(id)` → `prisma.application.delete()`, didahului dialog konfirmasi |
+| Search / Filter / Sort | Kombinasi query Prisma (`where`, `orderBy`) di server untuk dataset besar, atau `@tanstack/react-table` di client untuk dataset yang sudah termuat — dipilih sesuai skala data aktual |
+| Migrasi skema | `prisma migrate dev` (development) / `prisma migrate deploy` (production, dijalankan otomatis via build step Vercel) |
+
+**Keuntungan Neon (Serverless PostgreSQL) untuk use case ini:**
+- Auto-scaling & auto-suspend saat idle → efisien biaya untuk dashboard personal/skala kecil-menengah.
+- **Database branching** — memudahkan tim membuat branch database terpisah untuk development/staging tanpa memengaruhi data produksi.
+- Kompatibel penuh dengan PostgreSQL standar, sehingga fitur SQL lanjutan (agregasi untuk chart, index pada kolom `deadline`/`status`/`source`) dapat dimanfaatkan langsung.
+- Integrasi native satu klik dengan Vercel (environment variable `DATABASE_URL` terisi otomatis saat menghubungkan project).
+
+### 8.4 Dependencies Utama (Functional)
+| Kategori | Package | Fungsi |
+|---|---|---|
+| **Chart/Visualisasi** | `recharts` | Bar chart horizontal (Tren Deadline), Stacked/Combo chart (Sumber × Status), Funnel/bar chart (Pipeline Proses) — ringan & mudah dikustom sesuai desain |
+| **Icon** | `lucide-react` | Icon set profesional, modern, konsisten stroke-style — dipakai di seluruh card, tombol, dan badge |
+| **Tabel data** | `@tanstack/react-table` | Sorting, filtering per kolom, column visibility (hide/show), pagination — inti dari fitur CRUD table |
+| **Form & Validasi** | `react-hook-form` + `zod` | Form Modal Tambah/Edit lamaran dengan validasi skema (mis. `deadline` wajib tanggal valid, `company` & `role` wajib diisi) |
+| **State Management (UI/Client)** | React Context API / `zustand` | State UI non-persisten: bahasa aktif (ID/EN), tema (dark/light), mode tampilan (desktop/mobile), status mode-hide, state form modal — data lamaran sendiri bersumber dari database (Prisma + Neon), bukan state lokal |
+| **Date Utility** | `date-fns` | Perhitungan bucket urgensi deadline, format tanggal sesuai lokal (ID/EN) |
+| **Internationalization** | `next-intl` (atau custom dictionary context) | Mengelola dictionary `id.json` / `en.json` dan translasi reaktif seluruh UI (lihat Bagian 6) |
+| **Export Data** | `papaparse` / `xlsx` (SheetJS) | Fitur tombol "Konversi" — export data tabel ke CSV/Excel |
+| **Animasi (opsional)** | `framer-motion` | Transisi halus pada collapse mode-hide, modal, dan hover card |
+| **Toast/Notifikasi** | `sonner` (shadcn-compatible) | Notifikasi sukses/gagal saat Tambah/Edit/Hapus data |
+
+### 8.5 Struktur Folder (Ringkas)
+```
+/prisma
+  schema.prisma      → skema database (model Application, enum Status/Process/Source)
+  /migrations        → riwayat migrasi database
+  seed.ts            → script seed 500 data awal dari CSV ke Neon
+/app
+  /(dashboard)
+    page.tsx              → halaman utama dashboard (Server Component, fetch via Prisma)
+    layout.tsx
+  /api (opsional)          → API routes jika dibutuhkan akses eksternal/webhook
+/actions
+  application.ts     → Server Actions: createApplication, updateApplication, deleteApplication
+/components
+  /cards          → SummaryCard, InsightCard
+  /charts         → DeadlineTrendChart, SourceStatusChart, PlatformEffectivenessTable, PipelineChart
+  /table          → ApplicationTable, ColumnVisibilityMenu, TableFilters
+  /modals         → AddApplicationModal, EditApplicationModal, DeleteConfirmDialog
+  /layout         → Header, LanguageToggle, ThemeToggle, ViewModeToggle
+  /ui             → komponen dasar shadcn/ui (button, input, select, dsb.)
+/lib
+  prisma.ts        → instance PrismaClient (singleton, aman untuk serverless)
+  i18n/            → dictionary id.json, en.json, hook useTranslation
+  utils.ts         → helper (cn, formatDate, hitung bucket urgensi, skor daya, dsb.)
+  types.ts         → type turunan dari Prisma (`Application`, `Status`, `Process`, `Source`)
+.env
+  DATABASE_URL=    → connection string Neon (diisi otomatis via integrasi Vercel–Neon)
+```
+
+---
+
+## 9. Design System
+
+### 9.1 Tipografi
+Kebutuhan: font profesional, modern, dan *eye-catching* — kombinasi 2 typeface (display + body) agar terasa trendy namun tetap rapi dibaca dalam tabel data padat.
+
+| Elemen | Font (via `next/font/google`) | Alasan Pemilihan |
+|---|---|---|
+| **Heading / Judul & Angka Besar** | **Space Grotesk** | Geometris, modern, karakter tegas — cocok untuk angka besar pada Summary Cards agar terasa "eye-catching" tanpa berlebihan |
+| **Body / UI Text & Tabel** | **Inter** | Sangat mudah dibaca di ukuran kecil, netral, profesional — standar industri untuk dashboard data-heavy |
+| **Angka/Monospace (opsional)** | **JetBrains Mono** | Untuk kolom tanggal/angka pada tabel jika ingin kesan lebih teknikal & presisi (opsional, tidak wajib) |
+
+Skala tipografi disarankan mengikuti Tailwind default (`text-xs` s/d `text-4xl`) dengan `font-semibold`/`font-bold` untuk angka kartu dan `font-medium` untuk label.
+
+### 9.2 Palet Warna
+Kebutuhan: **fresh, profesional, modern, trendy anak muda** — palet dasar ungu-biru (sesuai brand mark "JF" pada wireframe) dipadukan aksen warna status yang jelas.
+
+| Peran | Warna | Hex (contoh) | Penggunaan |
+|---|---|---|---|
+| **Primary (Brand)** | Ungu Elektrik | `#6C5CE7` | Logo, tombol CTA utama, aktif tab, highlight chart |
+| **Primary Hover/Dark** | Ungu Tua | `#5546D0` | Hover state tombol primary |
+| **Secondary/Accent** | Biru Cerah | `#3B82F6` | Kartu "Dalam Proses", elemen interaktif sekunder |
+| **Success** | Hijau Segar | `#22C55E` | Status "Diterima/Done", tren positif ↑ |
+| **Warning** | Oranye/Kuning Cerah | `#F59E0B` | Status "Persiapan/Prepare", bucket "Hari ini" |
+| **Danger** | Merah Coral | `#EF4444` | Status "Ditolak/Rejected", bucket "Terlambat" |
+| **Info/Teal** | Teal Segar | `#14B8A6` | Aksen chart tambahan, badge "Offer" |
+| **Neutral Background (Light)** | Abu sangat muda | `#F8F9FC` | Background halaman mode terang |
+| **Neutral Background (Dark)** | Navy gelap | `#111827` / `#0F0F1A` | Background halaman mode gelap |
+| **Card Background** | Putih / Abu gelap | `#FFFFFF` (light) / `#1A1B26` (dark) | Background card, tabel, modal |
+| **Border/Divider** | Abu muda | `#E5E7EB` (light) / `#2A2B3D` (dark) | Garis pemisah card, tabel |
+
+Prinsip: gunakan warna primary ungu secara konsisten sebagai identitas brand (logo, tombol utama, chart highlight), sementara warna status (hijau/oranye/merah/biru) dipakai **secara semantik dan konsisten** di seluruh badge status, chart, dan bucket deadline — agar pengguna cepat mengenali makna warna tanpa membaca label.
+
+### 9.3 Ikonografi
+- **Icon set**: `lucide-react` — dipilih karena gaya *outline*, konsisten stroke-width, modern, dan sudah dikenal luas (dipakai banyak produk SaaS profesional) sehingga mudah dikenali pengguna.
+- **Contoh mapping ikon ke fitur** (selaras wireframe):
+
+| Elemen | Ikon (lucide) |
+|---|---|
+| Total Lamaran | `FileText` |
+| Dalam Persiapan | `Clock` |
+| Dilamar | `Send` |
+| Dalam Proses | `Loader` / `RefreshCw` |
+| Kustom | `Star` |
+| Dark/Light Mode | `Moon` / `Sun` |
+| Bahasa | `Globe` (dengan indikator bendera) |
+| Mode Desktop/Mobile | `Monitor` / `Smartphone` |
+| Profil | Avatar bulat + inisial |
+| Mode Hide (collapse) | `EyeOff` / `Eye` |
+| Tambah Lamaran | `Plus` |
+| Filter | `SlidersHorizontal` |
+| Konversi/Export | `Download` |
+| Sort kolom | `ChevronsUpDown`, `ArrowUp`, `ArrowDown` |
+| Hide kolom (column visibility) | `Columns3` atau `EyeOff` per item |
+| Aksi baris (menu) | `MoreVertical` |
+| Edit | `Pencil` |
+| Hapus | `Trash2` |
+| Bottleneck/Insight | `Lightbulb` |
+| Prioritas Tinggi | `AlertTriangle` |
+| Deadline mendatang | `CalendarClock` |
+| Strategic Signal | `TrendingUp` / `Target` |
+| Perbarui insight | `RefreshCcw` |
+| Link lamaran | `Link2` / `ExternalLink` |
+| File lampiran | `Paperclip` / `FileCheck2` |
+
+### 9.4 Tombol CTA (Call-to-Action) — Sesuai Wireframe
+Seluruh tombol mengikuti sistem varian berikut agar hierarki aksi jelas dan konsisten di seluruh dashboard:
+
+| Varian | Style | Contoh Penggunaan (sesuai wireframe) |
+|---|---|---|
+| **Primary (Solid Ungu)** | Background `#6C5CE7`, teks putih, `rounded-lg`, shadow halus, ikon + label, hover lebih gelap | `+ Tambah Lamaran` (tombol paling menonjol, pojok kanan atas tabel) |
+| **Secondary (Outline)** | Border abu/ungu tipis, background transparan/putih, teks gelap, hover fill ringan | `Filter`, `Konversi` (di sebelah kiri tombol Primary, tidak bersaing visual) |
+| **Tertiary (Ghost/Disabled)** | Background abu muda solid tanpa border mencolok, teks abu gelap, terkesan non-aktif | `Integrate`, `Convert` (mode hide table — placeholder fitur mendatang, dibuat visual "coming soon" dengan opacity lebih rendah) |
+| **Icon Button (Circular/Square kecil)** | Background transparan, hover jadi abu muda melingkar | Toggle Dark Mode, Bahasa, Mode Tampilan, Profil, Mode Hide (mata-tercoret) di header |
+| **Link Button (Text + Icon)** | Tanpa background, warna ungu/biru, underline saat hover | `Lihat detail` (pada chart Tren Batas Waktu), `Perbarui` (pada Insight Real-time) |
+| **Dropdown Button** | Sama seperti Secondary tapi dengan chevron di kanan | Selector `500 lamaran` pada chart, dropdown Kustom pada Summary Card, filter Status/Source |
+| **Danger Button** | Solid merah `#EF4444`, teks putih, dipakai khusus konfirmasi destruktif | Tombol "Hapus" di dalam Modal Konfirmasi Hapus |
+
+**Spesifikasi detail tombol Primary** (CTA utama produk):
+- Padding: `px-4 py-2.5`
+- Border radius: `rounded-lg` (8px) — cukup tegas untuk kesan modern tapi tidak terlalu bulat/playful
+- Font: `Inter`, `font-semibold`, `text-sm`
+- Ikon di kiri teks (mis. `Plus` + "Tambah Lamaran")
+- Efek hover: sedikit lebih gelap + shadow naik tipis (`shadow-md` → `shadow-lg`) untuk kesan *eye-catching* namun tetap profesional
+- Efek klik (active state): scale `0.98` singkat untuk feedback taktil
+
+---
+
+## 10. Non-Functional Requirements
+
+| Aspek | Requirement |
+|---|---|
+| **Performa** | Rendering awal < 2 detik untuk 500+ baris data (query Prisma dengan index pada kolom `deadline`, `status`, `source`); sort/filter/search terasa instan (< 300ms) menggunakan state client untuk data yang sudah termuat |
+| **Skalabilitas Data** | Struktur harus mampu menangani hingga 1000+ baris tanpa penurunan performa signifikan (gunakan virtualisasi tabel jika diperlukan) |
+| **Aksesibilitas** | Kontras warna memenuhi standar WCAG AA, seluruh tombol dapat diakses via keyboard, label ikon memiliki `aria-label` |
+| **Konsistensi Visual** | Seluruh komponen mengikuti design system tunggal (warna, tipografi, spacing) agar tampil clean & profesional di semua breakpoint |
+| **Data Persistence** | Data tersimpan **permanen di database Neon (PostgreSQL)** melalui Prisma ORM — tidak lagi hilang saat refresh/tutup browser; migrasi skema dikelola via `prisma migrate`, backup otomatis mengikuti fasilitas Neon (point-in-time restore) |
+| **Keamanan Koneksi Database** | `DATABASE_URL` disimpan sebagai environment variable rahasia di Vercel (tidak pernah diekspos ke client); koneksi Prisma ke Neon menggunakan SSL & connection pooling untuk lingkungan serverless |
+| **Browser Support** | Chrome, Edge, Safari, Firefox versi 2 tahun terakhir |
+
+---
+
+## 11. User Flow Utama
+
+1. **Buka Dashboard** → pengguna melihat Ringkasan Performa, Chart, dan Insight secara langsung (mode default visible).
+2. **Cek Insight Real-time** → pengguna melihat kartu "Deadline Terlewat" dan "Lamaran Perlu Perhatian" → klik untuk melihat detail → langsung difilter di tabel.
+3. **Update Status Lamaran** → pengguna scroll ke tabel, gunakan dropdown inline untuk update `status`/`process` lamaran yang baru berkembang.
+4. **Tambah Lamaran Baru** → klik "+ Tambah Lamaran" → isi Modal → simpan → seluruh Summary Card & Chart otomatis ter-update.
+5. **Analisis Strategi** → pengguna melihat chart "Efektivitas Platform" & "Sumber × Status Lamaran" untuk memutuskan platform mana yang perlu difokuskan pada siklus lamaran berikutnya.
+6. **Fokus Kerja (Mode Hide)** → saat ingin fokus input data massal, klik ikon mata-tercoret untuk menyembunyikan dashboard atas, memperluas area tabel.
+7. **Ganti Bahasa / Mode Tampilan** → pengguna dapat kapan pun mengganti bahasa (ID/EN) atau memaksa preview mode Desktop/Mobile via header.
+
+---
+
+## 12. Ringkasan Prioritas Fitur (untuk Development)
+
+| Prioritas | Fitur |
+|---|---|
+| **P0 (Wajib MVP)** | Setup project Next.js + Tailwind + shadcn/ui + design token (font & warna), setup database Neon + schema Prisma + migrasi + seed 500 data awal, Server Actions CRUD (create/update/delete), Summary Cards (termasuk Kustom), 2 chart utama (Tren Deadline + Sumber×Status), CRUD Table lengkap (tambah/edit/hapus/search/sort/filter/hide-column), Modal Tambah & Edit, Responsive layout, Toggle Bahasa ID/EN, Deploy ke Vercel dengan integrasi Neon |
+| **P1 (Penting)** | Insight Real-time (3 kartu), Chart Efektivitas Platform, Chart Pipeline Proses + Bottleneck, Mode Hide (collapse dashboard), Toggle Dark/Light Mode, Toggle mode Desktop/Mobile |
+| **P2 (Nice-to-have)** | Ekspor data (Konversi ke CSV/Excel), Kutipan motivasi rotatif, Klik kartu/chart untuk auto-filter tabel, Fitur Integrate (placeholder), Duplikat baris |
+
+---
+
+## 13. Lampiran
+
+- **Sumber data**: `JOOLO_500_Job_Tracker.csv` (500 baris, 10 kolom: no, company, role, status, process, deadline, source, link, file, notes).
+- **Distribusi status pada data sampel**: Applied (93) · In Progress (166) · Prepare (78) · Done (55) · Offer (31) · Rejected (77).
+- **Distribusi source pada data sampel**: Instagram (74) · Company Web (60) · Glints (57) · LinkedIn (53) · Talentics (52) · Deals (52) · Kalibrr (52) · Other (52) · Jobstreet (48).
+- **Wireframe 1**: Desktop full dashboard (Ringkasan performa → Charts → Insight → Tabel).
+- **Wireframe 2**: Table view dengan mode hide dashboard + inline dropdown edit.
+
+---
+
+*Dokumen ini merupakan acuan awal (v1.0) dan dapat diperbarui seiring proses desain dan development lebih lanjut.*
+
+## 14. Implementasi Supabase
+
+Pilihan Neon + Prisma pada bagian teknis awal adalah rancangan sebelumnya. Implementasi aplikasi sekarang memakai Supabase Auth dan Supabase Postgres; urutan fitur dan flow pada PRD tetap berlaku. Detail setup dan migrasi CSV ada di [`docs/SUPABASE_SETUP.md`](docs/SUPABASE_SETUP.md), sedangkan relasi tabel multi-user ada di [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md).
+
+- Auth: email/password dengan verifikasi email.
+- Database: tabel `applications` dengan UUID dan `legacy_no` untuk mempertahankan nomor spreadsheet.
+- Keamanan: RLS membatasi seluruh operasi berdasarkan `user_id = auth.uid()`.
+- Migrasi: pengguna yang baru masuk dapat memilih impor CSV 500 baris ke akun mereka.
+- `file` masih berupa teks nama/path; Supabase Storage belum diaktifkan.

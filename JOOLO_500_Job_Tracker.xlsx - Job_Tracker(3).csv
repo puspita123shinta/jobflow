@@ -1,0 +1,501 @@
+no,company,role,status,process,deadline,source,link,file,notes
+1,PT Telkom Indonesia (Persero) Tbk,Digital Marketing,Applied,CV Screening,2026-08-25,Instagram,https://example.com/job/1,Job_001_USR-001.pdf,Waiting for recruiter update
+2,PT Kredivo Finance Indonesia,Strategy Analyst,In Progress,User Interview,2026-09-25,Glints,https://example.com/job/2,Job_002_USR-002.pdf,Prepare interview answers
+3,PT Microsoft Indonesia,Strategy Analyst,In Progress,Assessment,2026-08-10,Other,https://example.com/job/3,Job_003_USR-003.pdf,Prepare interview answers
+4,PT Bank Permata Tbk,CRM Analyst,Prepare,Administration,2026-09-16,LinkedIn,https://example.com/job/4,Job_004_USR-004.pdf,Complete application materials
+5,PT Samsung Electronics Indonesia,Commercial Planning,Done,Hired,2026-09-14,Talentics,https://example.com/job/5,Job_005_USR-005.pdf,Offer accepted
+6,PT Yamaha Indonesia Motor Manufacturing,Pricing Analyst,Done,Hired,2026-09-28,Other,https://example.com/job/6,Job_006_USR-006.pdf,Keep record for future reference
+7,PT Bank Rakyat Indonesia (Persero) Tbk,Strategy Analyst,Applied,CV Screening,2026-08-24,LinkedIn,https://example.com/job/7,Job_007_USR-007.pdf,Application sent via portal
+8,PT Google Indonesia,Business Development,In Progress,HR Interview,2026-09-21,Company Web,https://example.com/job/8,Job_008_USR-001.pdf,Follow up after selection stage
+9,PT Bank OCBC NISP Tbk,Marketing Analyst,Prepare,Administration,2026-09-08,LinkedIn,https://example.com/job/9,Job_009_USR-002.pdf,Prepare CV and cover letter
+10,PT Telkom Akses,Marketing Communication,Done,Hired,2026-10-09,Deals,https://example.com/job/10,Job_010_USR-003.pdf,Keep record for future reference
+11,PT Bukalapak.com Tbk,Market Research Analyst,Offer,Offering,2026-08-05,Kalibrr,https://example.com/job/11,Job_011_USR-004.pdf,Review compensation and benefits
+12,PT XL Axiata Tbk,CRM Analyst,In Progress,Assessment,2026-10-02,Kalibrr,https://example.com/job/12,Job_012_USR-005.pdf,Prepare interview answers
+13,PT Google Indonesia,Customer Insight Analyst,Applied,CV Screening,2026-09-23,LinkedIn,https://example.com/job/13,Job_013_USR-006.pdf,Waiting for recruiter update
+14,PT Bank Permata Tbk,CRM Analyst,Applied,CV Screening,2026-09-21,Talentics,https://example.com/job/14,Job_014_USR-007.pdf,Application submitted
+15,PT HM Sampoerna Tbk,Marketing Analyst,Rejected,Final Interview,2026-09-20,Instagram,https://example.com/job/15,Job_015_USR-001.pdf,Rejected after assessment
+16,PT GoTo Gojek Tokopedia Tbk,Digital Marketing,In Progress,Assessment,2026-10-09,Talentics,https://example.com/job/16,Job_016_USR-002.pdf,Prepare for next selection stage
+17,PT Astra Otoparts Tbk,Data Analyst,In Progress,User Interview,2026-09-20,Jobstreet,https://example.com/job/17,Job_017_USR-003.pdf,Prepare for next selection stage
+18,PT Deloitte Konsultan Indonesia,Marketing Communication,Prepare,Administration,2026-08-05,Glints,https://example.com/job/18,Job_018_USR-004.pdf,Complete application materials
+19,PT Accenture Indonesia,Market Research Analyst,Rejected,Final Interview,2026-10-10,Deals,https://example.com/job/19,Job_019_USR-005.pdf,Keep as learning reference
+20,PT Kalbe Farma Tbk,Management Trainee,Rejected,HR Interview,2026-08-29,Glints,https://example.com/job/20,Job_020_USR-006.pdf,Rejected after assessment
+21,PT Bukalapak.com Tbk,Operations Analyst,Applied,CV Screening,2026-09-05,Company Web,https://example.com/job/21,Job_021_USR-007.pdf,Waiting for CV screening
+22,PT Nestlé Indonesia,Business Development,In Progress,FGD/LGD,2026-08-29,Instagram,https://example.com/job/22,Job_022_USR-001.pdf,Prepare for next selection stage
+23,PT Yamaha Indonesia Motor Manufacturing,Product Marketing,In Progress,User Interview,2026-08-20,Kalibrr,https://example.com/job/23,Job_023_USR-002.pdf,Complete assessment preparation
+24,PT Home Credit Indonesia,Brand Management,In Progress,FGD/LGD,2026-08-07,Other,https://example.com/job/24,Job_024_USR-003.pdf,Waiting for interview schedule
+25,PT Blibli.com,Marketing Communication,Prepare,Administration,2026-09-24,LinkedIn,https://example.com/job/25,Job_025_USR-004.pdf,Complete application materials
+26,PT Tokopedia,Brand Management,Rejected,HR Interview,2026-08-09,Glints,https://example.com/job/26,Job_026_USR-005.pdf,Rejected after screening
+27,PT Bank Central Asia Tbk,Market Research Analyst,In Progress,HR Interview,2026-08-31,Kalibrr,https://example.com/job/27,Job_027_USR-006.pdf,Follow up after selection stage
+28,PT Akulaku Silvrr Indonesia,CRM Analyst,Done,Hired,2026-09-15,Other,https://example.com/job/28,Job_028_USR-007.pdf,Keep record for future reference
+29,PT Kalbe Farma Tbk,Brand Management,Prepare,Administration,2026-08-01,Deals,https://example.com/job/29,Job_029_USR-001.pdf,Prepare CV and cover letter
+30,PT Bank Rakyat Indonesia (Persero) Tbk,Growth Marketing,In Progress,FGD/LGD,2026-09-16,Deals,https://example.com/job/30,Job_030_USR-002.pdf,Follow up after selection stage
+31,PT Bank CIMB Niaga Tbk,Data Analyst,In Progress,Case Study,2026-08-10,Glints,https://example.com/job/31,Job_031_USR-003.pdf,Waiting for interview schedule
+32,PT Telkom Akses,Market Research Analyst,Applied,CV Screening,2026-09-26,LinkedIn,https://example.com/job/32,Job_032_USR-004.pdf,Application submitted
+33,PT Google Indonesia,Partnership Analyst,Prepare,Administration,2026-10-15,Jobstreet,https://example.com/job/33,Job_033_USR-005.pdf,Review job description
+34,PT Toyota Motor Manufacturing Indonesia,Operations Analyst,In Progress,Case Study,2026-09-16,Other,https://example.com/job/34,Job_034_USR-006.pdf,Prepare interview answers
+35,PT Bank Permata Tbk,Operations Analyst,Rejected,HR Interview,2026-09-26,Kalibrr,https://example.com/job/35,Job_035_USR-007.pdf,Rejected after assessment
+36,PT Danone Indonesia,Corporate Planning,Applied,CV Screening,2026-08-24,Instagram,https://example.com/job/36,Job_036_USR-001.pdf,Application sent via portal
+37,PT Shopee International Indonesia,Corporate Planning,In Progress,FGD/LGD,2026-09-17,Jobstreet,https://example.com/job/37,Job_037_USR-002.pdf,Follow up after selection stage
+38,PT Danone Indonesia,CRM Analyst,Prepare,Administration,2026-08-12,Other,https://example.com/job/38,Job_038_USR-003.pdf,Prepare CV and cover letter
+39,PT Bank Tabungan Negara (Persero) Tbk,Customer Insight Analyst,In Progress,Final Interview,2026-08-10,LinkedIn,https://example.com/job/39,Job_039_USR-004.pdf,Complete assessment preparation
+40,PT Microsoft Indonesia,Business Development,In Progress,FGD/LGD,2026-08-16,Company Web,https://example.com/job/40,Job_040_USR-005.pdf,Complete assessment preparation
+41,PT Mayora Indah Tbk,Marketing Analyst,In Progress,Case Study,2026-08-10,Jobstreet,https://example.com/job/41,Job_041_USR-006.pdf,Follow up after selection stage
+42,PT Accenture Indonesia,Growth Marketing,Applied,CV Screening,2026-08-29,Talentics,https://example.com/job/42,Job_042_USR-007.pdf,Waiting for recruiter update
+43,PT Telkom Akses,Business Process Analyst,Offer,Offering,2026-09-14,Jobstreet,https://example.com/job/43,Job_043_USR-001.pdf,Review compensation and benefits
+44,PT Telkom Akses,Marketing Analyst,Offer,Offering,2026-10-01,Instagram,https://example.com/job/44,Job_044_USR-002.pdf,Discuss joining date
+45,PT KPMG Advisory Indonesia,Performance Marketing,In Progress,HR Interview,2026-10-11,Glints,https://example.com/job/45,Job_045_USR-003.pdf,Prepare for next selection stage
+46,PT Toyota Motor Manufacturing Indonesia,Strategy Analyst,Prepare,Administration,2026-08-17,Glints,https://example.com/job/46,Job_046_USR-004.pdf,Review job description
+47,PT Akulaku Silvrr Indonesia,Commercial Planning,Rejected,FGD/LGD,2026-10-12,LinkedIn,https://example.com/job/47,Job_047_USR-005.pdf,Application not selected
+48,PT Bank Tabungan Negara (Persero) Tbk,Business Development,Rejected,Final Interview,2026-09-25,Kalibrr,https://example.com/job/48,Job_048_USR-006.pdf,Rejected after assessment
+49,PT Bank Rakyat Indonesia (Persero) Tbk,Performance Marketing,Applied,CV Screening,2026-08-09,Deals,https://example.com/job/49,Job_049_USR-007.pdf,Waiting for CV screening
+50,PT Bank Permata Tbk,CRM Analyst,Rejected,Assessment,2026-09-26,Talentics,https://example.com/job/50,Job_050_USR-001.pdf,Keep as learning reference
+51,PT Bank CIMB Niaga Tbk,CRM Analyst,In Progress,User Interview,2026-09-01,LinkedIn,https://example.com/job/51,Job_051_USR-002.pdf,Waiting for interview schedule
+52,PT HM Sampoerna Tbk,Operations Analyst,Rejected,FGD/LGD,2026-09-17,Talentics,https://example.com/job/52,Job_052_USR-003.pdf,Application not selected
+53,PT Samsung Electronics Indonesia,Marketing Analyst,Rejected,Case Study,2026-08-30,LinkedIn,https://example.com/job/53,Job_053_USR-004.pdf,Rejected after screening
+54,PT Bank Permata Tbk,Growth Marketing,Rejected,Final Interview,2026-08-08,Instagram,https://example.com/job/54,Job_054_USR-005.pdf,Keep as learning reference
+55,PT L'Oréal Indonesia,Customer Insight Analyst,Rejected,Assessment,2026-09-01,Kalibrr,https://example.com/job/55,Job_055_USR-006.pdf,Keep as learning reference
+56,PT SeaBank Indonesia,Management Trainee,Applied,CV Screening,2026-09-16,Glints,https://example.com/job/56,Job_056_USR-007.pdf,Application submitted
+57,PT Accenture Indonesia,Product Business Management,In Progress,User Interview,2026-09-03,Glints,https://example.com/job/57,Job_057_USR-001.pdf,Follow up after selection stage
+58,PT Bank CIMB Niaga Tbk,Management Trainee,Offer,Offering,2026-08-16,Other,https://example.com/job/58,Job_058_USR-002.pdf,Discuss joining date
+59,PT Mayora Indah Tbk,Customer Insight Analyst,In Progress,Final Interview,2026-08-21,Deals,https://example.com/job/59,Job_059_USR-003.pdf,Complete assessment preparation
+60,PT Tokopedia,Product Management,In Progress,Final Interview,2026-08-01,Kalibrr,https://example.com/job/60,Job_060_USR-004.pdf,Follow up after selection stage
+61,PT BFI Finance Indonesia Tbk,Management Trainee,Offer,Offering,2026-09-11,Instagram,https://example.com/job/61,Job_061_USR-005.pdf,Review offer details
+62,PT L'Oréal Indonesia,Management Trainee,Prepare,Administration,2026-10-06,Company Web,https://example.com/job/62,Job_062_USR-006.pdf,Tailor CV to vacancy
+63,PT Kredivo Finance Indonesia,Digital Marketing,Applied,CV Screening,2026-09-08,Talentics,https://example.com/job/63,Job_063_USR-007.pdf,Waiting for CV screening
+64,PT Yamaha Indonesia Motor Manufacturing,Sales Planning Analyst,Offer,Offering,2026-09-03,Kalibrr,https://example.com/job/64,Job_064_USR-001.pdf,Discuss joining date
+65,PT IBM Indonesia,Data Analyst,In Progress,HR Interview,2026-08-23,Company Web,https://example.com/job/65,Job_065_USR-002.pdf,Prepare interview answers
+66,PT Astra Daihatsu Motor,Market Research Analyst,In Progress,HR Interview,2026-08-17,Company Web,https://example.com/job/66,Job_066_USR-003.pdf,Prepare interview answers
+67,PT Danone Indonesia,Product Management,In Progress,User Interview,2026-09-21,Jobstreet,https://example.com/job/67,Job_067_USR-004.pdf,Waiting for interview schedule
+68,PT Blibli.com,Management Trainee,Done,Hired,2026-08-18,LinkedIn,https://example.com/job/68,Job_068_USR-005.pdf,Keep record for future reference
+69,PT Indofood Sukses Makmur Tbk,Strategy Analyst,Rejected,Final Interview,2026-08-29,Talentics,https://example.com/job/69,Job_069_USR-006.pdf,Keep as learning reference
+70,PT SeaBank Indonesia,Product Business Management,Applied,CV Screening,2026-09-11,Other,https://example.com/job/70,Job_070_USR-007.pdf,Application sent via portal
+71,PT Honda Prospect Motor,Project Management,In Progress,Case Study,2026-08-05,Instagram,https://example.com/job/71,Job_071_USR-001.pdf,Prepare interview answers
+72,PT Bank CIMB Niaga Tbk,Corporate Planning,Rejected,Final Interview,2026-09-15,Kalibrr,https://example.com/job/72,Job_072_USR-002.pdf,Rejected after screening
+73,PT Unilever Indonesia Tbk,Project Management,Prepare,Administration,2026-08-31,Company Web,https://example.com/job/73,Job_073_USR-003.pdf,Complete application materials
+74,PT Amartha Mikro Fintek,Corporate Planning,Applied,CV Screening,2026-09-28,Kalibrr,https://example.com/job/74,Job_074_USR-004.pdf,Application sent via portal
+75,PT HM Sampoerna Tbk,Commercial Planning,Rejected,HR Interview,2026-09-14,Company Web,https://example.com/job/75,Job_075_USR-005.pdf,Application not selected
+76,PT XL Axiata Tbk,Management Trainee,Rejected,Case Study,2026-09-10,Jobstreet,https://example.com/job/76,Job_076_USR-006.pdf,Rejected after assessment
+77,PT Bank CIMB Niaga Tbk,Strategy Analyst,In Progress,Final Interview,2026-10-01,Kalibrr,https://example.com/job/77,Job_077_USR-007.pdf,Follow up after selection stage
+78,PT Kredivo Finance Indonesia,Digital Marketing,Applied,CV Screening,2026-09-05,Glints,https://example.com/job/78,Job_078_USR-001.pdf,Application submitted
+79,PT Akulaku Silvrr Indonesia,Operations Analyst,Applied,CV Screening,2026-09-09,Glints,https://example.com/job/79,Job_079_USR-002.pdf,Waiting for recruiter update
+80,PT PricewaterhouseCoopers Indonesia,Data Analyst,In Progress,HR Interview,2026-10-14,Jobstreet,https://example.com/job/80,Job_080_USR-003.pdf,Prepare for next selection stage
+81,PT Telkom Indonesia (Persero) Tbk,Digital Marketing,Applied,CV Screening,2026-09-12,Other,https://example.com/job/81,Job_081_USR-004.pdf,Waiting for CV screening
+82,PT L'Oréal Indonesia,Project Management,Rejected,Case Study,2026-10-13,Deals,https://example.com/job/82,Job_082_USR-005.pdf,Rejected after screening
+83,PT Kalbe Farma Tbk,CRM Analyst,In Progress,Assessment,2026-08-19,Company Web,https://example.com/job/83,Job_083_USR-006.pdf,Prepare for next selection stage
+84,PT Danone Indonesia,Strategy Analyst,In Progress,Case Study,2026-10-01,Deals,https://example.com/job/84,Job_084_USR-007.pdf,Prepare for next selection stage
+85,PT Astra Daihatsu Motor,Customer Insight Analyst,Offer,Offering,2026-09-29,Instagram,https://example.com/job/85,Job_085_USR-001.pdf,Review compensation and benefits
+86,PT XL Axiata Tbk,Growth Marketing,Prepare,Administration,2026-10-11,Glints,https://example.com/job/86,Job_086_USR-002.pdf,Tailor CV to vacancy
+87,PT Mayora Indah Tbk,Product Business Management,In Progress,Case Study,2026-09-23,Deals,https://example.com/job/87,Job_087_USR-003.pdf,Follow up after selection stage
+88,PT Mayora Indah Tbk,Operations Analyst,Rejected,User Interview,2026-09-25,Talentics,https://example.com/job/88,Job_088_USR-004.pdf,Rejected after assessment
+89,PT Telkom Akses,Performance Marketing,Applied,CV Screening,2026-08-16,Jobstreet,https://example.com/job/89,Job_089_USR-005.pdf,Application sent via portal
+90,PT Telkom Akses,Commercial Planning,Applied,CV Screening,2026-09-30,Deals,https://example.com/job/90,Job_090_USR-006.pdf,Application sent via portal
+91,PT Astra International Tbk,Digital Marketing,Applied,CV Screening,2026-09-09,Instagram,https://example.com/job/91,Job_091_USR-007.pdf,Application sent via portal
+92,PT Amartha Mikro Fintek,CRM Analyst,In Progress,Assessment,2026-09-15,Company Web,https://example.com/job/92,Job_092_USR-001.pdf,Complete assessment preparation
+93,PT BFI Finance Indonesia Tbk,Pricing Analyst,In Progress,Case Study,2026-09-16,Other,https://example.com/job/93,Job_093_USR-002.pdf,Prepare interview answers
+94,PT KPMG Advisory Indonesia,Market Research Analyst,Prepare,Administration,2026-09-02,Other,https://example.com/job/94,Job_094_USR-003.pdf,Review job description
+95,PT Blibli.com,Project Management,In Progress,FGD/LGD,2026-08-26,Instagram,https://example.com/job/95,Job_095_USR-004.pdf,Complete assessment preparation
+96,PT Bank OCBC NISP Tbk,Business Process Analyst,In Progress,Assessment,2026-10-14,Deals,https://example.com/job/96,Job_096_USR-005.pdf,Prepare interview answers
+97,PT Indofood Sukses Makmur Tbk,Corporate Planning,Done,Hired,2026-08-02,Company Web,https://example.com/job/97,Job_097_USR-006.pdf,Offer accepted
+98,PT HM Sampoerna Tbk,Market Research Analyst,Offer,Offering,2026-10-15,Instagram,https://example.com/job/98,Job_098_USR-007.pdf,Discuss joining date
+99,PT Indosat Tbk,CRM Analyst,Done,Hired,2026-10-02,Kalibrr,https://example.com/job/99,Job_099_USR-001.pdf,Keep record for future reference
+100,PT Honda Prospect Motor,Performance Marketing,Done,Hired,2026-10-12,Deals,https://example.com/job/100,Job_100_USR-002.pdf,Keep record for future reference
+101,PT Astra Daihatsu Motor,Marketing Communication,Rejected,HR Interview,2026-08-20,Jobstreet,https://example.com/job/101,Job_101_USR-003.pdf,Rejected after assessment
+102,PT Samsung Electronics Indonesia,Performance Marketing,Applied,CV Screening,2026-10-04,Kalibrr,https://example.com/job/102,Job_102_USR-004.pdf,Waiting for recruiter update
+103,PT Bank Jago Tbk,Performance Marketing,Applied,CV Screening,2026-10-12,Glints,https://example.com/job/103,Job_103_USR-005.pdf,Application sent via portal
+104,PT Shopee International Indonesia,Brand Management,In Progress,Final Interview,2026-09-07,Deals,https://example.com/job/104,Job_104_USR-006.pdf,Follow up after selection stage
+105,PT BFI Finance Indonesia Tbk,Strategy Analyst,In Progress,User Interview,2026-10-11,Jobstreet,https://example.com/job/105,Job_105_USR-007.pdf,Follow up after selection stage
+106,PT Nestlé Indonesia,Marketing Communication,Applied,CV Screening,2026-08-07,Other,https://example.com/job/106,Job_106_USR-001.pdf,Waiting for CV screening
+107,PT IBM Indonesia,Product Business Management,Applied,CV Screening,2026-09-11,Kalibrr,https://example.com/job/107,Job_107_USR-002.pdf,Application sent via portal
+108,PT Microsoft Indonesia,Growth Marketing,Rejected,Final Interview,2026-08-26,Instagram,https://example.com/job/108,Job_108_USR-003.pdf,Keep as learning reference
+109,PT Blibli.com,Product Marketing,Applied,CV Screening,2026-10-13,LinkedIn,https://example.com/job/109,Job_109_USR-004.pdf,Application sent via portal
+110,PT L'Oréal Indonesia,Operations Analyst,Offer,Offering,2026-09-24,Other,https://example.com/job/110,Job_110_USR-005.pdf,Review offer details
+111,PT Microsoft Indonesia,Marketing Analyst,Applied,CV Screening,2026-08-11,LinkedIn,https://example.com/job/111,Job_111_USR-006.pdf,Application submitted
+112,PT GoTo Gojek Tokopedia Tbk,Project Management,Done,Hired,2026-09-20,Glints,https://example.com/job/112,Job_112_USR-007.pdf,Successfully hired
+113,PT Kalbe Farma Tbk,Operations Analyst,In Progress,Assessment,2026-09-11,Deals,https://example.com/job/113,Job_113_USR-001.pdf,Follow up after selection stage
+114,PT Astra International Tbk,Strategy Analyst,In Progress,HR Interview,2026-08-15,Company Web,https://example.com/job/114,Job_114_USR-002.pdf,Prepare interview answers
+115,PT Indofood Sukses Makmur Tbk,Business Development,Prepare,Administration,2026-09-18,Kalibrr,https://example.com/job/115,Job_115_USR-003.pdf,Review job description
+116,PT Astra Daihatsu Motor,Management Trainee,In Progress,Assessment,2026-08-10,Instagram,https://example.com/job/116,Job_116_USR-004.pdf,Follow up after selection stage
+117,PT Google Indonesia,Marketing Analyst,In Progress,FGD/LGD,2026-09-09,Jobstreet,https://example.com/job/117,Job_117_USR-005.pdf,Prepare interview answers
+118,PT PricewaterhouseCoopers Indonesia,Growth Marketing,Applied,CV Screening,2026-09-23,Talentics,https://example.com/job/118,Job_118_USR-006.pdf,Waiting for CV screening
+119,PT Samsung Electronics Indonesia,Strategy Analyst,Applied,CV Screening,2026-08-29,LinkedIn,https://example.com/job/119,Job_119_USR-007.pdf,Waiting for CV screening
+120,PT Telkom Akses,Digital Marketing,Offer,Offering,2026-09-20,Glints,https://example.com/job/120,Job_120_USR-001.pdf,Discuss joining date
+121,PT Bank Rakyat Indonesia (Persero) Tbk,Pricing Analyst,In Progress,Case Study,2026-08-19,Talentics,https://example.com/job/121,Job_121_USR-002.pdf,Prepare for next selection stage
+122,PT Bank Tabungan Negara (Persero) Tbk,Marketing Analyst,Prepare,Administration,2026-08-09,Instagram,https://example.com/job/122,Job_122_USR-003.pdf,Prepare CV and cover letter
+123,PT PricewaterhouseCoopers Indonesia,Project Management,In Progress,Assessment,2026-08-10,Instagram,https://example.com/job/123,Job_123_USR-004.pdf,Complete assessment preparation
+124,PT Honda Prospect Motor,Business Process Analyst,In Progress,FGD/LGD,2026-10-08,Deals,https://example.com/job/124,Job_124_USR-005.pdf,Follow up after selection stage
+125,PT Yamaha Indonesia Motor Manufacturing,Growth Marketing,Offer,Offering,2026-08-17,Talentics,https://example.com/job/125,Job_125_USR-006.pdf,Review compensation and benefits
+126,PT Bank Rakyat Indonesia (Persero) Tbk,Marketing Analyst,Done,Hired,2026-09-27,Other,https://example.com/job/126,Job_126_USR-007.pdf,Keep record for future reference
+127,PT Blibli.com,Project Management,Rejected,HR Interview,2026-08-01,Instagram,https://example.com/job/127,Job_127_USR-001.pdf,Rejected after assessment
+128,PT Samsung Electronics Indonesia,Brand Management,Prepare,Administration,2026-10-12,LinkedIn,https://example.com/job/128,Job_128_USR-002.pdf,Prepare CV and cover letter
+129,PT Bank Mandiri (Persero) Tbk,Business Development,Applied,CV Screening,2026-09-02,Kalibrr,https://example.com/job/129,Job_129_USR-003.pdf,Application submitted
+130,PT Kalbe Farma Tbk,Management Trainee,In Progress,Assessment,2026-09-08,Glints,https://example.com/job/130,Job_130_USR-004.pdf,Waiting for interview schedule
+131,PT HM Sampoerna Tbk,Product Business Management,Done,Hired,2026-09-04,Deals,https://example.com/job/131,Job_131_USR-005.pdf,Keep record for future reference
+132,PT Astra International Tbk,Business Development,Rejected,FGD/LGD,2026-08-06,Company Web,https://example.com/job/132,Job_132_USR-006.pdf,Keep as learning reference
+133,PT Danone Indonesia,CRM Analyst,Done,Hired,2026-10-03,Kalibrr,https://example.com/job/133,Job_133_USR-007.pdf,Successfully hired
+134,PT Kalbe Farma Tbk,Corporate Planning,Applied,CV Screening,2026-10-07,Talentics,https://example.com/job/134,Job_134_USR-001.pdf,Waiting for recruiter update
+135,PT Bank Permata Tbk,Strategy Analyst,In Progress,Assessment,2026-08-25,Glints,https://example.com/job/135,Job_135_USR-002.pdf,Prepare interview answers
+136,PT XL Axiata Tbk,Product Marketing,In Progress,Final Interview,2026-09-05,Company Web,https://example.com/job/136,Job_136_USR-003.pdf,Prepare for next selection stage
+137,PT Danone Indonesia,Operations Analyst,Prepare,Administration,2026-10-10,Deals,https://example.com/job/137,Job_137_USR-004.pdf,Tailor CV to vacancy
+138,PT Unilever Indonesia Tbk,Growth Marketing,Prepare,Administration,2026-09-11,Glints,https://example.com/job/138,Job_138_USR-005.pdf,Tailor CV to vacancy
+139,PT Bank Negara Indonesia (Persero) Tbk,Customer Insight Analyst,In Progress,User Interview,2026-10-08,Deals,https://example.com/job/139,Job_139_USR-006.pdf,Prepare interview answers
+140,PT Unilever Indonesia Tbk,Commercial Planning,Offer,Offering,2026-08-31,Company Web,https://example.com/job/140,Job_140_USR-007.pdf,Discuss joining date
+141,PT Bank Danamon Indonesia Tbk,Sales Planning Analyst,In Progress,User Interview,2026-09-20,Instagram,https://example.com/job/141,Job_141_USR-001.pdf,Follow up after selection stage
+142,PT Mayora Indah Tbk,Product Marketing,Applied,CV Screening,2026-09-24,Glints,https://example.com/job/142,Job_142_USR-002.pdf,Waiting for CV screening
+143,PT Astra Daihatsu Motor,CRM Analyst,Rejected,User Interview,2026-09-29,Deals,https://example.com/job/143,Job_143_USR-003.pdf,Rejected after screening
+144,PT Bank Jago Tbk,Pricing Analyst,Prepare,Administration,2026-08-04,Jobstreet,https://example.com/job/144,Job_144_USR-004.pdf,Tailor CV to vacancy
+145,PT Akulaku Silvrr Indonesia,Management Trainee,Rejected,CV Screening,2026-08-31,Instagram,https://example.com/job/145,Job_145_USR-005.pdf,Application not selected
+146,PT Bank CIMB Niaga Tbk,Operations Analyst,Done,Hired,2026-08-11,LinkedIn,https://example.com/job/146,Job_146_USR-006.pdf,Successfully hired
+147,PT Bank Permata Tbk,Product Management,Rejected,Assessment,2026-09-01,Glints,https://example.com/job/147,Job_147_USR-007.pdf,Application not selected
+148,PT Accenture Indonesia,Product Business Management,In Progress,Final Interview,2026-09-06,Glints,https://example.com/job/148,Job_148_USR-001.pdf,Prepare interview answers
+149,PT Kalbe Farma Tbk,Partnership Analyst,Done,Hired,2026-08-02,Other,https://example.com/job/149,Job_149_USR-002.pdf,Keep record for future reference
+150,PT Danone Indonesia,Digital Marketing,In Progress,FGD/LGD,2026-08-20,Jobstreet,https://example.com/job/150,Job_150_USR-003.pdf,Complete assessment preparation
+151,PT Kalbe Farma Tbk,Strategy Analyst,In Progress,Final Interview,2026-08-17,Kalibrr,https://example.com/job/151,Job_151_USR-004.pdf,Follow up after selection stage
+152,PT Samsung Electronics Indonesia,Digital Marketing,Rejected,FGD/LGD,2026-09-16,Jobstreet,https://example.com/job/152,Job_152_USR-005.pdf,Rejected after assessment
+153,PT Ernst & Young Indonesia,Management Trainee,Prepare,Administration,2026-09-25,Instagram,https://example.com/job/153,Job_153_USR-006.pdf,Tailor CV to vacancy
+154,PT Blibli.com,Pricing Analyst,In Progress,HR Interview,2026-09-21,Kalibrr,https://example.com/job/154,Job_154_USR-007.pdf,Prepare interview answers
+155,PT Samsung Electronics Indonesia,Business Process Analyst,In Progress,FGD/LGD,2026-08-19,Deals,https://example.com/job/155,Job_155_USR-001.pdf,Prepare for next selection stage
+156,PT Bank Central Asia Tbk,Customer Insight Analyst,Applied,CV Screening,2026-08-09,Instagram,https://example.com/job/156,Job_156_USR-002.pdf,Waiting for recruiter update
+157,PT Accenture Indonesia,Project Management,Applied,CV Screening,2026-08-18,LinkedIn,https://example.com/job/157,Job_157_USR-003.pdf,Waiting for CV screening
+158,PT Akulaku Silvrr Indonesia,Customer Insight Analyst,In Progress,FGD/LGD,2026-09-26,Deals,https://example.com/job/158,Job_158_USR-004.pdf,Follow up after selection stage
+159,PT Telkom Akses,Growth Marketing,Prepare,Administration,2026-09-20,Kalibrr,https://example.com/job/159,Job_159_USR-005.pdf,Prepare CV and cover letter
+160,PT Bank OCBC NISP Tbk,Business Analyst,Done,Hired,2026-09-10,Deals,https://example.com/job/160,Job_160_USR-006.pdf,Successfully hired
+161,PT Samsung Electronics Indonesia,Pricing Analyst,In Progress,Assessment,2026-08-16,Glints,https://example.com/job/161,Job_161_USR-007.pdf,Follow up after selection stage
+162,PT Bank Central Asia Tbk,Pricing Analyst,In Progress,Final Interview,2026-08-05,Jobstreet,https://example.com/job/162,Job_162_USR-001.pdf,Waiting for interview schedule
+163,PT Bank Central Asia Tbk,Digital Marketing,In Progress,User Interview,2026-09-10,Company Web,https://example.com/job/163,Job_163_USR-002.pdf,Follow up after selection stage
+164,PT GoTo Gojek Tokopedia Tbk,Product Business Management,In Progress,FGD/LGD,2026-08-02,Instagram,https://example.com/job/164,Job_164_USR-003.pdf,Prepare for next selection stage
+165,PT Mayora Indah Tbk,Strategy Analyst,Rejected,HR Interview,2026-08-21,Instagram,https://example.com/job/165,Job_165_USR-004.pdf,Rejected after assessment
+166,PT Adira Dinamika Multi Finance Tbk,Market Research Analyst,Applied,CV Screening,2026-08-16,Instagram,https://example.com/job/166,Job_166_USR-005.pdf,Waiting for recruiter update
+167,PT Nestlé Indonesia,Product Business Management,In Progress,User Interview,2026-09-21,Jobstreet,https://example.com/job/167,Job_167_USR-006.pdf,Waiting for interview schedule
+168,PT Indosat Tbk,Marketing Communication,Rejected,Final Interview,2026-08-27,Jobstreet,https://example.com/job/168,Job_168_USR-007.pdf,Rejected after screening
+169,PT L'Oréal Indonesia,Business Development,Done,Hired,2026-09-20,Deals,https://example.com/job/169,Job_169_USR-001.pdf,Successfully hired
+170,PT IBM Indonesia,Business Analyst,Offer,Offering,2026-08-26,Other,https://example.com/job/170,Job_170_USR-002.pdf,Review offer details
+171,PT Telkom Indonesia (Persero) Tbk,Customer Insight Analyst,Rejected,Assessment,2026-10-14,Deals,https://example.com/job/171,Job_171_USR-003.pdf,Keep as learning reference
+172,PT Telkom Indonesia (Persero) Tbk,Sales Planning Analyst,Prepare,Administration,2026-10-11,Talentics,https://example.com/job/172,Job_172_USR-004.pdf,Tailor CV to vacancy
+173,PT Samsung Electronics Indonesia,Data Analyst,Rejected,HR Interview,2026-08-31,Glints,https://example.com/job/173,Job_173_USR-005.pdf,Keep as learning reference
+174,PT Accenture Indonesia,Product Marketing,Prepare,Administration,2026-08-01,Instagram,https://example.com/job/174,Job_174_USR-006.pdf,Complete application materials
+175,PT Danone Indonesia,Market Research Analyst,Done,Hired,2026-08-14,Company Web,https://example.com/job/175,Job_175_USR-007.pdf,Onboarding preparation
+176,PT XL Axiata Tbk,Product Business Management,Applied,CV Screening,2026-08-13,Company Web,https://example.com/job/176,Job_176_USR-001.pdf,Waiting for recruiter update
+177,PT Google Indonesia,Marketing Analyst,In Progress,Final Interview,2026-10-13,Glints,https://example.com/job/177,Job_177_USR-002.pdf,Follow up after selection stage
+178,PT Telkom Indonesia (Persero) Tbk,Data Analyst,Rejected,User Interview,2026-08-13,Instagram,https://example.com/job/178,Job_178_USR-003.pdf,Keep as learning reference
+179,PT XL Axiata Tbk,Market Research Analyst,Applied,CV Screening,2026-09-04,Instagram,https://example.com/job/179,Job_179_USR-004.pdf,Application sent via portal
+180,PT Indosat Tbk,Management Trainee,Done,Hired,2026-08-10,Other,https://example.com/job/180,Job_180_USR-005.pdf,Keep record for future reference
+181,PT Indofood Sukses Makmur Tbk,Strategy Analyst,Applied,CV Screening,2026-08-04,Other,https://example.com/job/181,Job_181_USR-006.pdf,Waiting for recruiter update
+182,PT Bank CIMB Niaga Tbk,Partnership Analyst,Done,Hired,2026-10-01,Other,https://example.com/job/182,Job_182_USR-007.pdf,Offer accepted
+183,PT Shopee International Indonesia,Product Marketing,Applied,CV Screening,2026-09-26,Glints,https://example.com/job/183,Job_183_USR-001.pdf,Waiting for CV screening
+184,PT Google Indonesia,Digital Marketing,Done,Hired,2026-08-05,Company Web,https://example.com/job/184,Job_184_USR-002.pdf,Offer accepted
+185,PT Amartha Mikro Fintek,Growth Marketing,In Progress,HR Interview,2026-10-07,Other,https://example.com/job/185,Job_185_USR-003.pdf,Follow up after selection stage
+186,PT GoTo Gojek Tokopedia Tbk,Business Analyst,Rejected,Case Study,2026-08-02,Kalibrr,https://example.com/job/186,Job_186_USR-004.pdf,Rejected after screening
+187,PT Kalbe Farma Tbk,Performance Marketing,In Progress,Case Study,2026-09-01,Deals,https://example.com/job/187,Job_187_USR-005.pdf,Complete assessment preparation
+188,PT Bank CIMB Niaga Tbk,Marketing Analyst,In Progress,HR Interview,2026-08-21,LinkedIn,https://example.com/job/188,Job_188_USR-006.pdf,Complete assessment preparation
+189,PT Indosat Tbk,Market Research Analyst,Offer,Offering,2026-10-03,Instagram,https://example.com/job/189,Job_189_USR-007.pdf,Review compensation and benefits
+190,PT Adira Dinamika Multi Finance Tbk,Brand Management,Done,Hired,2026-10-06,Deals,https://example.com/job/190,Job_190_USR-001.pdf,Keep record for future reference
+191,PT Toyota Motor Manufacturing Indonesia,Product Business Management,Applied,CV Screening,2026-09-04,Deals,https://example.com/job/191,Job_191_USR-002.pdf,Waiting for recruiter update
+192,PT Danone Indonesia,Brand Management,Done,Hired,2026-09-12,Instagram,https://example.com/job/192,Job_192_USR-003.pdf,Keep record for future reference
+193,PT L'Oréal Indonesia,Management Trainee,In Progress,Assessment,2026-10-12,Company Web,https://example.com/job/193,Job_193_USR-004.pdf,Follow up after selection stage
+194,PT Kredivo Finance Indonesia,Data Analyst,In Progress,HR Interview,2026-08-30,Talentics,https://example.com/job/194,Job_194_USR-005.pdf,Follow up after selection stage
+195,PT Bank Mandiri (Persero) Tbk,Marketing Analyst,In Progress,Assessment,2026-08-04,Company Web,https://example.com/job/195,Job_195_USR-006.pdf,Complete assessment preparation
+196,PT Ernst & Young Indonesia,Growth Marketing,Applied,CV Screening,2026-09-22,Talentics,https://example.com/job/196,Job_196_USR-007.pdf,Waiting for recruiter update
+197,PT Bank Tabungan Negara (Persero) Tbk,Business Development,Prepare,Administration,2026-10-15,Deals,https://example.com/job/197,Job_197_USR-001.pdf,Prepare CV and cover letter
+198,PT Bank Negara Indonesia (Persero) Tbk,Corporate Planning,In Progress,HR Interview,2026-10-08,Instagram,https://example.com/job/198,Job_198_USR-002.pdf,Waiting for interview schedule
+199,PT Nestlé Indonesia,Marketing Communication,Applied,CV Screening,2026-10-09,Talentics,https://example.com/job/199,Job_199_USR-003.pdf,Waiting for recruiter update
+200,PT Blibli.com,Operations Analyst,Prepare,Administration,2026-08-14,Kalibrr,https://example.com/job/200,Job_200_USR-004.pdf,Complete application materials
+201,PT SeaBank Indonesia,Business Analyst,Prepare,Administration,2026-08-07,Instagram,https://example.com/job/201,Job_201_USR-005.pdf,Complete application materials
+202,PT Adira Dinamika Multi Finance Tbk,Market Research Analyst,Done,Hired,2026-09-29,Kalibrr,https://example.com/job/202,Job_202_USR-006.pdf,Successfully hired
+203,PT Bank Negara Indonesia (Persero) Tbk,Partnership Analyst,In Progress,Case Study,2026-08-29,Kalibrr,https://example.com/job/203,Job_203_USR-007.pdf,Prepare for next selection stage
+204,PT Samsung Electronics Indonesia,Corporate Planning,Applied,CV Screening,2026-09-29,Glints,https://example.com/job/204,Job_204_USR-001.pdf,Application submitted
+205,PT KPMG Advisory Indonesia,Operations Analyst,Prepare,Administration,2026-09-24,Jobstreet,https://example.com/job/205,Job_205_USR-002.pdf,Complete application materials
+206,PT Bank CIMB Niaga Tbk,Commercial Planning,In Progress,HR Interview,2026-09-17,LinkedIn,https://example.com/job/206,Job_206_USR-003.pdf,Complete assessment preparation
+207,PT Indofood Sukses Makmur Tbk,Product Marketing,In Progress,HR Interview,2026-09-29,Jobstreet,https://example.com/job/207,Job_207_USR-004.pdf,Prepare for next selection stage
+208,PT Paragon Technology and Innovation,Digital Marketing,Offer,Offering,2026-09-24,LinkedIn,https://example.com/job/208,Job_208_USR-005.pdf,Prepare onboarding documents
+209,PT Bank Mandiri (Persero) Tbk,Business Development,Applied,CV Screening,2026-08-30,Jobstreet,https://example.com/job/209,Job_209_USR-006.pdf,Application sent via portal
+210,PT Bank Negara Indonesia (Persero) Tbk,Corporate Planning,Done,Hired,2026-08-03,Company Web,https://example.com/job/210,Job_210_USR-007.pdf,Successfully hired
+211,PT Danone Indonesia,Strategy Analyst,Prepare,Administration,2026-09-01,Jobstreet,https://example.com/job/211,Job_211_USR-001.pdf,Review job description
+212,PT PricewaterhouseCoopers Indonesia,Management Trainee,In Progress,FGD/LGD,2026-10-01,Company Web,https://example.com/job/212,Job_212_USR-002.pdf,Prepare for next selection stage
+213,PT Bank CIMB Niaga Tbk,Business Development,Prepare,Administration,2026-08-18,Talentics,https://example.com/job/213,Job_213_USR-003.pdf,Complete application materials
+214,PT Deloitte Konsultan Indonesia,Business Analyst,Rejected,Final Interview,2026-09-08,Jobstreet,https://example.com/job/214,Job_214_USR-004.pdf,Application not selected
+215,PT Bank Rakyat Indonesia (Persero) Tbk,Sales Planning Analyst,Done,Hired,2026-09-21,Kalibrr,https://example.com/job/215,Job_215_USR-005.pdf,Keep record for future reference
+216,PT Bank Jago Tbk,Corporate Planning,Prepare,Administration,2026-08-02,Other,https://example.com/job/216,Job_216_USR-006.pdf,Prepare CV and cover letter
+217,PT Yamaha Indonesia Motor Manufacturing,Pricing Analyst,In Progress,User Interview,2026-08-20,Talentics,https://example.com/job/217,Job_217_USR-007.pdf,Follow up after selection stage
+218,PT Ernst & Young Indonesia,Product Business Management,Prepare,Administration,2026-08-23,Instagram,https://example.com/job/218,Job_218_USR-001.pdf,Prepare CV and cover letter
+219,PT SeaBank Indonesia,Market Research Analyst,Done,Hired,2026-10-10,Instagram,https://example.com/job/219,Job_219_USR-002.pdf,Keep record for future reference
+220,PT Indosat Tbk,Marketing Communication,Applied,CV Screening,2026-08-22,Other,https://example.com/job/220,Job_220_USR-003.pdf,Waiting for CV screening
+221,PT BFI Finance Indonesia Tbk,Marketing Analyst,Applied,CV Screening,2026-08-06,LinkedIn,https://example.com/job/221,Job_221_USR-004.pdf,Application submitted
+222,PT Bukalapak.com Tbk,Business Development,Applied,CV Screening,2026-10-04,Talentics,https://example.com/job/222,Job_222_USR-005.pdf,Application sent via portal
+223,PT Astra International Tbk,Performance Marketing,Prepare,Administration,2026-09-15,Talentics,https://example.com/job/223,Job_223_USR-006.pdf,Review job description
+224,PT Nestlé Indonesia,Operations Analyst,Applied,CV Screening,2026-08-28,Instagram,https://example.com/job/224,Job_224_USR-007.pdf,Application submitted
+225,PT Paragon Technology and Innovation,Customer Insight Analyst,Prepare,Administration,2026-08-04,Other,https://example.com/job/225,Job_225_USR-001.pdf,Prepare CV and cover letter
+226,PT Kalbe Farma Tbk,Management Trainee,Applied,CV Screening,2026-09-14,Jobstreet,https://example.com/job/226,Job_226_USR-002.pdf,Application sent via portal
+227,PT Indofood Sukses Makmur Tbk,Operations Analyst,In Progress,Case Study,2026-08-24,Company Web,https://example.com/job/227,Job_227_USR-003.pdf,Follow up after selection stage
+228,PT Bank Central Asia Tbk,Marketing Communication,In Progress,User Interview,2026-10-05,Glints,https://example.com/job/228,Job_228_USR-004.pdf,Prepare for next selection stage
+229,PT Bank OCBC NISP Tbk,Sales Planning Analyst,In Progress,Assessment,2026-10-07,Instagram,https://example.com/job/229,Job_229_USR-005.pdf,Waiting for interview schedule
+230,PT L'Oréal Indonesia,Corporate Planning,Prepare,Administration,2026-09-16,Glints,https://example.com/job/230,Job_230_USR-006.pdf,Review job description
+231,PT Bukalapak.com Tbk,Commercial Planning,Rejected,Final Interview,2026-08-19,Glints,https://example.com/job/231,Job_231_USR-007.pdf,Rejected after screening
+232,PT Astra Daihatsu Motor,Customer Insight Analyst,Prepare,Administration,2026-08-19,Instagram,https://example.com/job/232,Job_232_USR-001.pdf,Complete application materials
+233,PT Bank Negara Indonesia (Persero) Tbk,Pricing Analyst,In Progress,Case Study,2026-08-27,Company Web,https://example.com/job/233,Job_233_USR-002.pdf,Prepare for next selection stage
+234,PT Indofood Sukses Makmur Tbk,Pricing Analyst,Applied,CV Screening,2026-10-15,Kalibrr,https://example.com/job/234,Job_234_USR-003.pdf,Waiting for CV screening
+235,PT Kredivo Finance Indonesia,Management Trainee,Offer,Offering,2026-08-11,Kalibrr,https://example.com/job/235,Job_235_USR-004.pdf,Discuss joining date
+236,PT Bank OCBC NISP Tbk,Sales Planning Analyst,Prepare,Administration,2026-10-10,Glints,https://example.com/job/236,Job_236_USR-005.pdf,Review job description
+237,PT Amartha Mikro Fintek,Customer Insight Analyst,Prepare,Administration,2026-09-27,Instagram,https://example.com/job/237,Job_237_USR-006.pdf,Review job description
+238,PT Bank Permata Tbk,Brand Management,Rejected,CV Screening,2026-08-05,LinkedIn,https://example.com/job/238,Job_238_USR-007.pdf,Keep as learning reference
+239,PT Bank Jago Tbk,Data Analyst,Offer,Offering,2026-09-05,Other,https://example.com/job/239,Job_239_USR-001.pdf,Review offer details
+240,PT Indosat Tbk,Brand Management,Applied,CV Screening,2026-09-18,Instagram,https://example.com/job/240,Job_240_USR-002.pdf,Waiting for CV screening
+241,PT Mayora Indah Tbk,Brand Management,In Progress,User Interview,2026-08-26,Company Web,https://example.com/job/241,Job_241_USR-003.pdf,Prepare for next selection stage
+242,PT Blibli.com,Pricing Analyst,Offer,Offering,2026-09-09,Glints,https://example.com/job/242,Job_242_USR-004.pdf,Review compensation and benefits
+243,PT Unilever Indonesia Tbk,Commercial Planning,Rejected,Assessment,2026-10-04,Talentics,https://example.com/job/243,Job_243_USR-005.pdf,Rejected after assessment
+244,PT Tokopedia,Data Analyst,In Progress,Final Interview,2026-08-05,LinkedIn,https://example.com/job/244,Job_244_USR-006.pdf,Follow up after selection stage
+245,PT GoTo Gojek Tokopedia Tbk,Management Trainee,Applied,CV Screening,2026-09-04,LinkedIn,https://example.com/job/245,Job_245_USR-007.pdf,Application submitted
+246,PT Bank CIMB Niaga Tbk,Business Analyst,Offer,Offering,2026-09-11,Instagram,https://example.com/job/246,Job_246_USR-001.pdf,Discuss joining date
+247,PT SeaBank Indonesia,Business Development,In Progress,User Interview,2026-08-19,Instagram,https://example.com/job/247,Job_247_USR-002.pdf,Prepare interview answers
+248,PT Mayora Indah Tbk,Business Development,In Progress,HR Interview,2026-09-28,Other,https://example.com/job/248,Job_248_USR-003.pdf,Prepare for next selection stage
+249,PT Mayora Indah Tbk,Management Trainee,In Progress,Final Interview,2026-08-02,Jobstreet,https://example.com/job/249,Job_249_USR-004.pdf,Prepare interview answers
+250,PT Bank Rakyat Indonesia (Persero) Tbk,Commercial Planning,Offer,Offering,2026-08-16,Deals,https://example.com/job/250,Job_250_USR-005.pdf,Discuss joining date
+251,PT Samsung Electronics Indonesia,Product Management,Applied,CV Screening,2026-08-29,Glints,https://example.com/job/251,Job_251_USR-006.pdf,Waiting for recruiter update
+252,PT Blibli.com,Growth Marketing,Rejected,Assessment,2026-10-05,Instagram,https://example.com/job/252,Job_252_USR-007.pdf,Rejected after screening
+253,PT Blibli.com,Marketing Analyst,Prepare,Administration,2026-09-11,Jobstreet,https://example.com/job/253,Job_253_USR-001.pdf,Complete application materials
+254,PT Bank Rakyat Indonesia (Persero) Tbk,Brand Management,Prepare,Administration,2026-08-11,Jobstreet,https://example.com/job/254,Job_254_USR-002.pdf,Complete application materials
+255,PT Kalbe Farma Tbk,Pricing Analyst,Offer,Offering,2026-10-14,Talentics,https://example.com/job/255,Job_255_USR-003.pdf,Discuss joining date
+256,PT Adira Dinamika Multi Finance Tbk,Performance Marketing,In Progress,Case Study,2026-09-14,Talentics,https://example.com/job/256,Job_256_USR-004.pdf,Prepare for next selection stage
+257,PT Astra International Tbk,Marketing Communication,In Progress,Case Study,2026-08-26,Glints,https://example.com/job/257,Job_257_USR-005.pdf,Waiting for interview schedule
+258,PT Astra Otoparts Tbk,Product Business Management,Rejected,Final Interview,2026-09-26,Kalibrr,https://example.com/job/258,Job_258_USR-006.pdf,Rejected after screening
+259,PT Bank Rakyat Indonesia (Persero) Tbk,Brand Management,In Progress,HR Interview,2026-09-04,Glints,https://example.com/job/259,Job_259_USR-007.pdf,Follow up after selection stage
+260,PT Paragon Technology and Innovation,Product Management,In Progress,HR Interview,2026-09-25,Talentics,https://example.com/job/260,Job_260_USR-001.pdf,Complete assessment preparation
+261,PT Kredivo Finance Indonesia,Operations Analyst,In Progress,User Interview,2026-09-08,Other,https://example.com/job/261,Job_261_USR-002.pdf,Complete assessment preparation
+262,PT Amartha Mikro Fintek,Digital Marketing,Rejected,User Interview,2026-09-23,Instagram,https://example.com/job/262,Job_262_USR-003.pdf,Keep as learning reference
+263,PT IBM Indonesia,Commercial Planning,Applied,CV Screening,2026-09-05,LinkedIn,https://example.com/job/263,Job_263_USR-004.pdf,Application submitted
+264,PT Blibli.com,Market Research Analyst,In Progress,Assessment,2026-08-01,Deals,https://example.com/job/264,Job_264_USR-005.pdf,Waiting for interview schedule
+265,PT Akulaku Silvrr Indonesia,Growth Marketing,In Progress,Assessment,2026-09-21,Jobstreet,https://example.com/job/265,Job_265_USR-006.pdf,Waiting for interview schedule
+266,PT Indosat Tbk,Sales Planning Analyst,Applied,CV Screening,2026-08-25,Talentics,https://example.com/job/266,Job_266_USR-007.pdf,Waiting for CV screening
+267,PT Kredivo Finance Indonesia,Business Development,Done,Hired,2026-10-08,Company Web,https://example.com/job/267,Job_267_USR-001.pdf,Onboarding preparation
+268,PT Blibli.com,Marketing Analyst,Prepare,Administration,2026-09-19,Deals,https://example.com/job/268,Job_268_USR-002.pdf,Tailor CV to vacancy
+269,PT Bank Permata Tbk,Brand Management,Prepare,Administration,2026-10-04,LinkedIn,https://example.com/job/269,Job_269_USR-003.pdf,Tailor CV to vacancy
+270,PT Deloitte Konsultan Indonesia,Data Analyst,Applied,CV Screening,2026-09-01,Talentics,https://example.com/job/270,Job_270_USR-004.pdf,Application sent via portal
+271,PT HM Sampoerna Tbk,Commercial Planning,In Progress,FGD/LGD,2026-08-15,Glints,https://example.com/job/271,Job_271_USR-005.pdf,Follow up after selection stage
+272,PT Blibli.com,Business Process Analyst,Rejected,User Interview,2026-08-20,Talentics,https://example.com/job/272,Job_272_USR-006.pdf,Keep as learning reference
+273,PT Bank Danamon Indonesia Tbk,Market Research Analyst,Offer,Offering,2026-08-17,LinkedIn,https://example.com/job/273,Job_273_USR-007.pdf,Discuss joining date
+274,PT Amartha Mikro Fintek,Marketing Analyst,Rejected,FGD/LGD,2026-08-10,Other,https://example.com/job/274,Job_274_USR-001.pdf,Keep as learning reference
+275,PT Nestlé Indonesia,Project Management,In Progress,Case Study,2026-09-11,Instagram,https://example.com/job/275,Job_275_USR-002.pdf,Prepare for next selection stage
+276,PT Amartha Mikro Fintek,Project Management,Prepare,Administration,2026-09-22,Jobstreet,https://example.com/job/276,Job_276_USR-003.pdf,Complete application materials
+277,PT Microsoft Indonesia,CRM Analyst,Done,Hired,2026-09-06,Kalibrr,https://example.com/job/277,Job_277_USR-004.pdf,Successfully hired
+278,PT HM Sampoerna Tbk,Operations Analyst,In Progress,User Interview,2026-08-27,LinkedIn,https://example.com/job/278,Job_278_USR-005.pdf,Prepare interview answers
+279,PT Kredivo Finance Indonesia,Performance Marketing,Done,Hired,2026-08-19,Deals,https://example.com/job/279,Job_279_USR-006.pdf,Keep record for future reference
+280,PT Nestlé Indonesia,Data Analyst,In Progress,Final Interview,2026-10-12,Glints,https://example.com/job/280,Job_280_USR-007.pdf,Waiting for interview schedule
+281,PT Telkom Akses,Pricing Analyst,In Progress,HR Interview,2026-10-06,Deals,https://example.com/job/281,Job_281_USR-001.pdf,Prepare for next selection stage
+282,PT Nestlé Indonesia,Performance Marketing,Applied,CV Screening,2026-08-01,Deals,https://example.com/job/282,Job_282_USR-002.pdf,Application submitted
+283,PT Bank Tabungan Negara (Persero) Tbk,Growth Marketing,Prepare,Administration,2026-09-28,Deals,https://example.com/job/283,Job_283_USR-003.pdf,Prepare CV and cover letter
+284,PT Danone Indonesia,Digital Marketing,Rejected,FGD/LGD,2026-10-11,Talentics,https://example.com/job/284,Job_284_USR-004.pdf,Rejected after assessment
+285,PT Unilever Indonesia Tbk,Marketing Analyst,In Progress,Final Interview,2026-10-08,Talentics,https://example.com/job/285,Job_285_USR-005.pdf,Waiting for interview schedule
+286,PT Paragon Technology and Innovation,Product Management,Done,Hired,2026-09-23,Deals,https://example.com/job/286,Job_286_USR-006.pdf,Keep record for future reference
+287,PT Shopee International Indonesia,Partnership Analyst,Applied,CV Screening,2026-09-28,Jobstreet,https://example.com/job/287,Job_287_USR-007.pdf,Application submitted
+288,PT IBM Indonesia,Pricing Analyst,Applied,CV Screening,2026-10-06,Instagram,https://example.com/job/288,Job_288_USR-001.pdf,Waiting for CV screening
+289,PT PricewaterhouseCoopers Indonesia,Data Analyst,Prepare,Administration,2026-09-14,Talentics,https://example.com/job/289,Job_289_USR-002.pdf,Review job description
+290,PT Blibli.com,CRM Analyst,In Progress,HR Interview,2026-08-12,Company Web,https://example.com/job/290,Job_290_USR-003.pdf,Complete assessment preparation
+291,PT Astra Daihatsu Motor,Brand Management,Done,Hired,2026-08-14,Company Web,https://example.com/job/291,Job_291_USR-004.pdf,Keep record for future reference
+292,PT Telkom Indonesia (Persero) Tbk,Product Business Management,Applied,CV Screening,2026-08-22,Instagram,https://example.com/job/292,Job_292_USR-005.pdf,Application sent via portal
+293,PT Samsung Electronics Indonesia,Business Development,Applied,CV Screening,2026-08-06,Instagram,https://example.com/job/293,Job_293_USR-006.pdf,Application submitted
+294,PT SeaBank Indonesia,Project Management,Applied,CV Screening,2026-09-25,Instagram,https://example.com/job/294,Job_294_USR-007.pdf,Waiting for recruiter update
+295,PT Yamaha Indonesia Motor Manufacturing,Management Trainee,Done,Hired,2026-08-18,Instagram,https://example.com/job/295,Job_295_USR-001.pdf,Keep record for future reference
+296,PT KPMG Advisory Indonesia,Sales Planning Analyst,In Progress,Final Interview,2026-08-12,Jobstreet,https://example.com/job/296,Job_296_USR-002.pdf,Follow up after selection stage
+297,PT Accenture Indonesia,Product Management,Rejected,Assessment,2026-09-27,Glints,https://example.com/job/297,Job_297_USR-003.pdf,Application not selected
+298,PT Astra International Tbk,Operations Analyst,In Progress,User Interview,2026-10-04,Kalibrr,https://example.com/job/298,Job_298_USR-004.pdf,Waiting for interview schedule
+299,PT KPMG Advisory Indonesia,Product Business Management,Applied,CV Screening,2026-08-13,Instagram,https://example.com/job/299,Job_299_USR-005.pdf,Application submitted
+300,PT Astra Daihatsu Motor,Management Trainee,In Progress,Assessment,2026-08-06,Talentics,https://example.com/job/300,Job_300_USR-006.pdf,Prepare for next selection stage
+301,PT Indosat Tbk,Market Research Analyst,Applied,CV Screening,2026-10-03,LinkedIn,https://example.com/job/301,Job_301_USR-007.pdf,Waiting for CV screening
+302,PT HM Sampoerna Tbk,Marketing Analyst,Applied,CV Screening,2026-10-01,Other,https://example.com/job/302,Job_302_USR-001.pdf,Application sent via portal
+303,PT Toyota Motor Manufacturing Indonesia,CRM Analyst,In Progress,HR Interview,2026-08-26,Company Web,https://example.com/job/303,Job_303_USR-002.pdf,Prepare for next selection stage
+304,PT Astra International Tbk,Management Trainee,In Progress,HR Interview,2026-08-05,LinkedIn,https://example.com/job/304,Job_304_USR-003.pdf,Prepare interview answers
+305,PT Bank Central Asia Tbk,Marketing Communication,In Progress,Final Interview,2026-09-25,Jobstreet,https://example.com/job/305,Job_305_USR-004.pdf,Complete assessment preparation
+306,PT Indosat Tbk,Digital Marketing,In Progress,User Interview,2026-09-10,Company Web,https://example.com/job/306,Job_306_USR-005.pdf,Waiting for interview schedule
+307,PT Mayora Indah Tbk,Business Development,In Progress,HR Interview,2026-09-13,Jobstreet,https://example.com/job/307,Job_307_USR-006.pdf,Follow up after selection stage
+308,PT Indofood Sukses Makmur Tbk,Project Management,In Progress,HR Interview,2026-08-03,LinkedIn,https://example.com/job/308,Job_308_USR-007.pdf,Prepare for next selection stage
+309,PT Honda Prospect Motor,Digital Marketing,Done,Hired,2026-08-04,Jobstreet,https://example.com/job/309,Job_309_USR-001.pdf,Successfully hired
+310,PT PricewaterhouseCoopers Indonesia,Management Trainee,Prepare,Administration,2026-08-13,Company Web,https://example.com/job/310,Job_310_USR-002.pdf,Complete application materials
+311,PT GoTo Gojek Tokopedia Tbk,Business Development,Rejected,Assessment,2026-09-23,Deals,https://example.com/job/311,Job_311_USR-003.pdf,Keep as learning reference
+312,PT Astra Daihatsu Motor,Brand Management,In Progress,User Interview,2026-08-24,Company Web,https://example.com/job/312,Job_312_USR-004.pdf,Follow up after selection stage
+313,PT Bank Mandiri (Persero) Tbk,Brand Management,Prepare,Administration,2026-08-22,Kalibrr,https://example.com/job/313,Job_313_USR-005.pdf,Tailor CV to vacancy
+314,PT L'Oréal Indonesia,Digital Marketing,Applied,CV Screening,2026-08-04,Talentics,https://example.com/job/314,Job_314_USR-006.pdf,Waiting for recruiter update
+315,PT Nestlé Indonesia,Digital Marketing,Prepare,Administration,2026-09-15,Company Web,https://example.com/job/315,Job_315_USR-007.pdf,Complete application materials
+316,PT Bank Jago Tbk,Business Analyst,Rejected,CV Screening,2026-08-11,Instagram,https://example.com/job/316,Job_316_USR-001.pdf,Keep as learning reference
+317,PT Deloitte Konsultan Indonesia,Business Development,Prepare,Administration,2026-10-03,Other,https://example.com/job/317,Job_317_USR-002.pdf,Tailor CV to vacancy
+318,PT Astra Daihatsu Motor,Growth Marketing,In Progress,HR Interview,2026-09-06,Company Web,https://example.com/job/318,Job_318_USR-003.pdf,Prepare interview answers
+319,PT Samsung Electronics Indonesia,Growth Marketing,Applied,CV Screening,2026-09-07,Glints,https://example.com/job/319,Job_319_USR-004.pdf,Application submitted
+320,PT Mayora Indah Tbk,Product Marketing,Applied,CV Screening,2026-09-23,Instagram,https://example.com/job/320,Job_320_USR-005.pdf,Waiting for recruiter update
+321,PT IBM Indonesia,Marketing Communication,In Progress,Case Study,2026-08-20,Other,https://example.com/job/321,Job_321_USR-006.pdf,Complete assessment preparation
+322,PT Bank OCBC NISP Tbk,Corporate Planning,Applied,CV Screening,2026-09-17,Instagram,https://example.com/job/322,Job_322_USR-007.pdf,Application submitted
+323,PT Telkom Akses,Operations Analyst,In Progress,Final Interview,2026-08-02,Talentics,https://example.com/job/323,Job_323_USR-001.pdf,Waiting for interview schedule
+324,PT Honda Prospect Motor,Performance Marketing,Prepare,Administration,2026-08-14,Glints,https://example.com/job/324,Job_324_USR-002.pdf,Prepare CV and cover letter
+325,PT Telkom Indonesia (Persero) Tbk,Business Development,In Progress,Case Study,2026-10-02,LinkedIn,https://example.com/job/325,Job_325_USR-003.pdf,Complete assessment preparation
+326,PT Amartha Mikro Fintek,Marketing Analyst,Done,Hired,2026-10-12,Other,https://example.com/job/326,Job_326_USR-004.pdf,Offer accepted
+327,PT Bank Central Asia Tbk,Brand Management,In Progress,Assessment,2026-09-14,Talentics,https://example.com/job/327,Job_327_USR-005.pdf,Prepare interview answers
+328,PT Amartha Mikro Fintek,Pricing Analyst,Prepare,Administration,2026-09-03,Other,https://example.com/job/328,Job_328_USR-006.pdf,Review job description
+329,PT Deloitte Konsultan Indonesia,Strategy Analyst,Applied,CV Screening,2026-08-03,Instagram,https://example.com/job/329,Job_329_USR-007.pdf,Application submitted
+330,PT Bank OCBC NISP Tbk,Business Analyst,Rejected,FGD/LGD,2026-09-20,Jobstreet,https://example.com/job/330,Job_330_USR-001.pdf,Rejected after screening
+331,PT Unilever Indonesia Tbk,Corporate Planning,Done,Hired,2026-10-03,Instagram,https://example.com/job/331,Job_331_USR-002.pdf,Offer accepted
+332,PT Mayora Indah Tbk,Market Research Analyst,In Progress,HR Interview,2026-08-17,Instagram,https://example.com/job/332,Job_332_USR-003.pdf,Prepare for next selection stage
+333,PT Astra Otoparts Tbk,Marketing Communication,Applied,CV Screening,2026-08-08,LinkedIn,https://example.com/job/333,Job_333_USR-004.pdf,Waiting for recruiter update
+334,PT XL Axiata Tbk,Digital Marketing,In Progress,Assessment,2026-10-03,Deals,https://example.com/job/334,Job_334_USR-005.pdf,Prepare for next selection stage
+335,PT PricewaterhouseCoopers Indonesia,Business Process Analyst,In Progress,Case Study,2026-09-23,Instagram,https://example.com/job/335,Job_335_USR-006.pdf,Follow up after selection stage
+336,PT Microsoft Indonesia,Corporate Planning,Applied,CV Screening,2026-09-26,LinkedIn,https://example.com/job/336,Job_336_USR-007.pdf,Waiting for CV screening
+337,PT Bukalapak.com Tbk,Data Analyst,In Progress,Final Interview,2026-09-06,Company Web,https://example.com/job/337,Job_337_USR-001.pdf,Prepare for next selection stage
+338,PT Telkom Akses,Growth Marketing,In Progress,User Interview,2026-08-17,Instagram,https://example.com/job/338,Job_338_USR-002.pdf,Complete assessment preparation
+339,PT Blibli.com,Business Analyst,In Progress,Assessment,2026-10-07,Glints,https://example.com/job/339,Job_339_USR-003.pdf,Prepare interview answers
+340,PT IBM Indonesia,Sales Planning Analyst,In Progress,Case Study,2026-09-01,Instagram,https://example.com/job/340,Job_340_USR-004.pdf,Waiting for interview schedule
+341,PT Telkom Akses,Product Business Management,Applied,CV Screening,2026-09-13,Glints,https://example.com/job/341,Job_341_USR-005.pdf,Waiting for CV screening
+342,PT Bank Central Asia Tbk,Marketing Analyst,In Progress,HR Interview,2026-08-14,LinkedIn,https://example.com/job/342,Job_342_USR-006.pdf,Waiting for interview schedule
+343,PT IBM Indonesia,Operations Analyst,Offer,Offering,2026-09-23,Jobstreet,https://example.com/job/343,Job_343_USR-007.pdf,Discuss joining date
+344,PT Astra Daihatsu Motor,Corporate Planning,Done,Hired,2026-08-22,Other,https://example.com/job/344,Job_344_USR-001.pdf,Successfully hired
+345,PT Bank Danamon Indonesia Tbk,Partnership Analyst,Offer,Offering,2026-10-12,Instagram,https://example.com/job/345,Job_345_USR-002.pdf,Prepare onboarding documents
+346,PT Indosat Tbk,Operations Analyst,Prepare,Administration,2026-08-09,Jobstreet,https://example.com/job/346,Job_346_USR-003.pdf,Review job description
+347,PT Bank Tabungan Negara (Persero) Tbk,Business Process Analyst,Done,Hired,2026-08-03,Other,https://example.com/job/347,Job_347_USR-004.pdf,Onboarding preparation
+348,PT Bank CIMB Niaga Tbk,Partnership Analyst,In Progress,User Interview,2026-09-25,Talentics,https://example.com/job/348,Job_348_USR-005.pdf,Prepare interview answers
+349,PT Yamaha Indonesia Motor Manufacturing,Marketing Communication,Prepare,Administration,2026-08-08,Company Web,https://example.com/job/349,Job_349_USR-006.pdf,Review job description
+350,PT Akulaku Silvrr Indonesia,Growth Marketing,Prepare,Administration,2026-09-09,Instagram,https://example.com/job/350,Job_350_USR-007.pdf,Complete application materials
+351,PT Bukalapak.com Tbk,Product Management,Applied,CV Screening,2026-08-13,Kalibrr,https://example.com/job/351,Job_351_USR-001.pdf,Waiting for recruiter update
+352,PT Blibli.com,Marketing Communication,Rejected,Final Interview,2026-08-30,Kalibrr,https://example.com/job/352,Job_352_USR-002.pdf,Application not selected
+353,PT Bank CIMB Niaga Tbk,Marketing Communication,Prepare,Administration,2026-08-28,Other,https://example.com/job/353,Job_353_USR-003.pdf,Complete application materials
+354,PT Bank Central Asia Tbk,Market Research Analyst,Rejected,User Interview,2026-08-09,Kalibrr,https://example.com/job/354,Job_354_USR-004.pdf,Rejected after screening
+355,PT BFI Finance Indonesia Tbk,Project Management,Done,Hired,2026-09-16,Glints,https://example.com/job/355,Job_355_USR-005.pdf,Keep record for future reference
+356,PT Google Indonesia,Strategy Analyst,Offer,Offering,2026-09-14,Deals,https://example.com/job/356,Job_356_USR-006.pdf,Review compensation and benefits
+357,PT Bukalapak.com Tbk,Data Analyst,Applied,CV Screening,2026-09-28,Talentics,https://example.com/job/357,Job_357_USR-007.pdf,Waiting for CV screening
+358,PT GoTo Gojek Tokopedia Tbk,CRM Analyst,Applied,CV Screening,2026-08-14,Other,https://example.com/job/358,Job_358_USR-001.pdf,Waiting for recruiter update
+359,PT Samsung Electronics Indonesia,Product Management,In Progress,FGD/LGD,2026-10-15,Talentics,https://example.com/job/359,Job_359_USR-002.pdf,Complete assessment preparation
+360,PT PricewaterhouseCoopers Indonesia,Marketing Analyst,Rejected,User Interview,2026-09-08,LinkedIn,https://example.com/job/360,Job_360_USR-003.pdf,Keep as learning reference
+361,PT Astra Otoparts Tbk,Corporate Planning,Prepare,Administration,2026-08-17,Company Web,https://example.com/job/361,Job_361_USR-004.pdf,Review job description
+362,PT Astra Daihatsu Motor,Product Management,In Progress,Assessment,2026-08-22,LinkedIn,https://example.com/job/362,Job_362_USR-005.pdf,Prepare for next selection stage
+363,PT Adira Dinamika Multi Finance Tbk,Marketing Communication,Rejected,FGD/LGD,2026-09-19,LinkedIn,https://example.com/job/363,Job_363_USR-006.pdf,Application not selected
+364,PT Indofood Sukses Makmur Tbk,Market Research Analyst,Rejected,HR Interview,2026-09-21,Deals,https://example.com/job/364,Job_364_USR-007.pdf,Rejected after screening
+365,PT L'Oréal Indonesia,Business Process Analyst,Applied,CV Screening,2026-08-29,Other,https://example.com/job/365,Job_365_USR-001.pdf,Application sent via portal
+366,PT Ernst & Young Indonesia,Management Trainee,Rejected,Case Study,2026-10-08,Company Web,https://example.com/job/366,Job_366_USR-002.pdf,Rejected after screening
+367,PT Telkom Indonesia (Persero) Tbk,Market Research Analyst,Prepare,Administration,2026-10-06,Other,https://example.com/job/367,Job_367_USR-003.pdf,Prepare CV and cover letter
+368,PT Paragon Technology and Innovation,Marketing Communication,Done,Hired,2026-08-19,Kalibrr,https://example.com/job/368,Job_368_USR-004.pdf,Onboarding preparation
+369,PT Ernst & Young Indonesia,Strategy Analyst,Applied,CV Screening,2026-09-11,Other,https://example.com/job/369,Job_369_USR-005.pdf,Waiting for CV screening
+370,PT Bank Tabungan Negara (Persero) Tbk,Digital Marketing,In Progress,User Interview,2026-08-15,Instagram,https://example.com/job/370,Job_370_USR-006.pdf,Prepare for next selection stage
+371,PT KPMG Advisory Indonesia,Operations Analyst,Prepare,Administration,2026-08-29,Glints,https://example.com/job/371,Job_371_USR-007.pdf,Tailor CV to vacancy
+372,PT Bank CIMB Niaga Tbk,Performance Marketing,Done,Hired,2026-09-01,Company Web,https://example.com/job/372,Job_372_USR-001.pdf,Offer accepted
+373,PT BFI Finance Indonesia Tbk,Sales Planning Analyst,In Progress,Case Study,2026-10-13,Instagram,https://example.com/job/373,Job_373_USR-002.pdf,Prepare for next selection stage
+374,PT Paragon Technology and Innovation,Product Marketing,Applied,CV Screening,2026-09-22,Instagram,https://example.com/job/374,Job_374_USR-003.pdf,Application sent via portal
+375,PT Home Credit Indonesia,Product Management,Applied,CV Screening,2026-10-02,Instagram,https://example.com/job/375,Job_375_USR-004.pdf,Waiting for recruiter update
+376,PT Samsung Electronics Indonesia,CRM Analyst,In Progress,Final Interview,2026-08-19,Company Web,https://example.com/job/376,Job_376_USR-005.pdf,Prepare for next selection stage
+377,PT Google Indonesia,CRM Analyst,In Progress,FGD/LGD,2026-08-04,Talentics,https://example.com/job/377,Job_377_USR-006.pdf,Waiting for interview schedule
+378,PT BFI Finance Indonesia Tbk,Performance Marketing,Applied,CV Screening,2026-08-11,Kalibrr,https://example.com/job/378,Job_378_USR-007.pdf,Waiting for CV screening
+379,PT Tokopedia,Business Process Analyst,Rejected,Final Interview,2026-10-13,Kalibrr,https://example.com/job/379,Job_379_USR-001.pdf,Keep as learning reference
+380,PT Indosat Tbk,Management Trainee,In Progress,Assessment,2026-09-08,Instagram,https://example.com/job/380,Job_380_USR-002.pdf,Waiting for interview schedule
+381,PT Bukalapak.com Tbk,Corporate Planning,Done,Hired,2026-08-31,Glints,https://example.com/job/381,Job_381_USR-003.pdf,Onboarding preparation
+382,PT Indosat Tbk,Management Trainee,Prepare,Administration,2026-08-17,Talentics,https://example.com/job/382,Job_382_USR-004.pdf,Review job description
+383,PT Toyota Motor Manufacturing Indonesia,Market Research Analyst,Offer,Offering,2026-10-10,Other,https://example.com/job/383,Job_383_USR-005.pdf,Review compensation and benefits
+384,PT L'Oréal Indonesia,Pricing Analyst,Prepare,Administration,2026-08-08,Other,https://example.com/job/384,Job_384_USR-006.pdf,Review job description
+385,PT SeaBank Indonesia,Customer Insight Analyst,Prepare,Administration,2026-09-30,Other,https://example.com/job/385,Job_385_USR-007.pdf,Prepare CV and cover letter
+386,PT Telkom Indonesia (Persero) Tbk,Project Management,Offer,Offering,2026-08-21,Glints,https://example.com/job/386,Job_386_USR-001.pdf,Review offer details
+387,PT Blibli.com,Commercial Planning,In Progress,Assessment,2026-09-24,Deals,https://example.com/job/387,Job_387_USR-002.pdf,Follow up after selection stage
+388,PT Accenture Indonesia,Customer Insight Analyst,Rejected,User Interview,2026-08-11,Glints,https://example.com/job/388,Job_388_USR-003.pdf,Rejected after assessment
+389,PT Telkom Indonesia (Persero) Tbk,Market Research Analyst,Applied,CV Screening,2026-08-09,Kalibrr,https://example.com/job/389,Job_389_USR-004.pdf,Waiting for CV screening
+390,PT XL Axiata Tbk,Data Analyst,Rejected,Case Study,2026-08-05,Kalibrr,https://example.com/job/390,Job_390_USR-005.pdf,Rejected after assessment
+391,PT BFI Finance Indonesia Tbk,Pricing Analyst,In Progress,FGD/LGD,2026-08-13,LinkedIn,https://example.com/job/391,Job_391_USR-006.pdf,Complete assessment preparation
+392,PT GoTo Gojek Tokopedia Tbk,Market Research Analyst,Applied,CV Screening,2026-09-09,Talentics,https://example.com/job/392,Job_392_USR-007.pdf,Application submitted
+393,PT XL Axiata Tbk,Operations Analyst,Applied,CV Screening,2026-08-23,Kalibrr,https://example.com/job/393,Job_393_USR-001.pdf,Application submitted
+394,PT Accenture Indonesia,Business Development,Prepare,Administration,2026-09-17,Glints,https://example.com/job/394,Job_394_USR-002.pdf,Tailor CV to vacancy
+395,PT Ernst & Young Indonesia,Corporate Planning,In Progress,User Interview,2026-10-10,Jobstreet,https://example.com/job/395,Job_395_USR-003.pdf,Prepare interview answers
+396,PT IBM Indonesia,Customer Insight Analyst,Done,Hired,2026-10-04,Company Web,https://example.com/job/396,Job_396_USR-004.pdf,Offer accepted
+397,PT Unilever Indonesia Tbk,Business Development,In Progress,Final Interview,2026-10-02,Jobstreet,https://example.com/job/397,Job_397_USR-005.pdf,Complete assessment preparation
+398,PT Bank CIMB Niaga Tbk,Marketing Analyst,Rejected,Final Interview,2026-10-01,LinkedIn,https://example.com/job/398,Job_398_USR-006.pdf,Rejected after screening
+399,PT Bank Mandiri (Persero) Tbk,Data Analyst,In Progress,Final Interview,2026-09-03,Kalibrr,https://example.com/job/399,Job_399_USR-007.pdf,Prepare interview answers
+400,PT Indofood Sukses Makmur Tbk,Project Management,In Progress,FGD/LGD,2026-09-18,Glints,https://example.com/job/400,Job_400_USR-001.pdf,Follow up after selection stage
+401,PT Deloitte Konsultan Indonesia,Product Business Management,In Progress,Final Interview,2026-09-01,Company Web,https://example.com/job/401,Job_401_USR-002.pdf,Follow up after selection stage
+402,PT Bank Jago Tbk,Market Research Analyst,Done,Hired,2026-09-18,Company Web,https://example.com/job/402,Job_402_USR-003.pdf,Onboarding preparation
+403,PT KPMG Advisory Indonesia,Customer Insight Analyst,Rejected,CV Screening,2026-09-22,LinkedIn,https://example.com/job/403,Job_403_USR-004.pdf,Keep as learning reference
+404,PT Astra International Tbk,Customer Insight Analyst,Rejected,Final Interview,2026-10-06,Glints,https://example.com/job/404,Job_404_USR-005.pdf,Keep as learning reference
+405,PT Toyota Motor Manufacturing Indonesia,Product Business Management,In Progress,HR Interview,2026-08-29,Deals,https://example.com/job/405,Job_405_USR-006.pdf,Prepare for next selection stage
+406,PT Bank Central Asia Tbk,Business Development,In Progress,Assessment,2026-08-19,Company Web,https://example.com/job/406,Job_406_USR-007.pdf,Prepare interview answers
+407,PT Adira Dinamika Multi Finance Tbk,Marketing Communication,Prepare,Administration,2026-09-14,Instagram,https://example.com/job/407,Job_407_USR-001.pdf,Tailor CV to vacancy
+408,PT IBM Indonesia,Strategy Analyst,In Progress,Final Interview,2026-09-05,Kalibrr,https://example.com/job/408,Job_408_USR-002.pdf,Prepare interview answers
+409,PT Paragon Technology and Innovation,Sales Planning Analyst,Done,Hired,2026-10-13,Kalibrr,https://example.com/job/409,Job_409_USR-003.pdf,Keep record for future reference
+410,PT Nestlé Indonesia,Marketing Communication,In Progress,User Interview,2026-09-10,Deals,https://example.com/job/410,Job_410_USR-004.pdf,Follow up after selection stage
+411,PT Nestlé Indonesia,Business Analyst,Applied,CV Screening,2026-09-30,Instagram,https://example.com/job/411,Job_411_USR-005.pdf,Waiting for recruiter update
+412,PT IBM Indonesia,Sales Planning Analyst,Prepare,Administration,2026-09-01,Other,https://example.com/job/412,Job_412_USR-006.pdf,Prepare CV and cover letter
+413,PT Bank CIMB Niaga Tbk,Data Analyst,Rejected,CV Screening,2026-08-06,Talentics,https://example.com/job/413,Job_413_USR-007.pdf,Rejected after assessment
+414,PT Honda Prospect Motor,Marketing Communication,Rejected,HR Interview,2026-10-04,Company Web,https://example.com/job/414,Job_414_USR-001.pdf,Application not selected
+415,PT Deloitte Konsultan Indonesia,Partnership Analyst,In Progress,User Interview,2026-09-27,LinkedIn,https://example.com/job/415,Job_415_USR-002.pdf,Prepare for next selection stage
+416,PT Kalbe Farma Tbk,CRM Analyst,Applied,CV Screening,2026-08-12,Company Web,https://example.com/job/416,Job_416_USR-003.pdf,Waiting for recruiter update
+417,PT Astra Daihatsu Motor,Growth Marketing,In Progress,Assessment,2026-09-29,LinkedIn,https://example.com/job/417,Job_417_USR-004.pdf,Complete assessment preparation
+418,PT Akulaku Silvrr Indonesia,Partnership Analyst,Done,Hired,2026-10-05,Jobstreet,https://example.com/job/418,Job_418_USR-005.pdf,Onboarding preparation
+419,PT Indofood Sukses Makmur Tbk,Brand Management,Prepare,Administration,2026-09-22,Talentics,https://example.com/job/419,Job_419_USR-006.pdf,Prepare CV and cover letter
+420,PT Adira Dinamika Multi Finance Tbk,Product Business Management,Applied,CV Screening,2026-08-25,Jobstreet,https://example.com/job/420,Job_420_USR-007.pdf,Application sent via portal
+421,PT Telkom Indonesia (Persero) Tbk,Project Management,Applied,CV Screening,2026-09-15,LinkedIn,https://example.com/job/421,Job_421_USR-001.pdf,Application sent via portal
+422,PT Deloitte Konsultan Indonesia,Market Research Analyst,In Progress,User Interview,2026-08-15,LinkedIn,https://example.com/job/422,Job_422_USR-002.pdf,Complete assessment preparation
+423,PT Shopee International Indonesia,Corporate Planning,In Progress,Final Interview,2026-09-10,Other,https://example.com/job/423,Job_423_USR-003.pdf,Prepare interview answers
+424,PT Bank Negara Indonesia (Persero) Tbk,Business Analyst,In Progress,Final Interview,2026-10-04,Company Web,https://example.com/job/424,Job_424_USR-004.pdf,Follow up after selection stage
+425,PT Bank Jago Tbk,CRM Analyst,Prepare,Administration,2026-08-10,Kalibrr,https://example.com/job/425,Job_425_USR-005.pdf,Review job description
+426,PT GoTo Gojek Tokopedia Tbk,Business Process Analyst,Done,Hired,2026-09-09,Company Web,https://example.com/job/426,Job_426_USR-006.pdf,Onboarding preparation
+427,PT Telkom Indonesia (Persero) Tbk,Marketing Analyst,In Progress,Final Interview,2026-09-10,Talentics,https://example.com/job/427,Job_427_USR-007.pdf,Complete assessment preparation
+428,PT Toyota Motor Manufacturing Indonesia,Sales Planning Analyst,Rejected,Final Interview,2026-08-14,Other,https://example.com/job/428,Job_428_USR-001.pdf,Rejected after assessment
+429,PT Bank Permata Tbk,Customer Insight Analyst,Rejected,Case Study,2026-10-08,Deals,https://example.com/job/429,Job_429_USR-002.pdf,Rejected after screening
+430,PT Indosat Tbk,Market Research Analyst,Applied,CV Screening,2026-10-04,Jobstreet,https://example.com/job/430,Job_430_USR-003.pdf,Application submitted
+431,PT Bank Rakyat Indonesia (Persero) Tbk,Product Marketing,Offer,Offering,2026-08-21,Talentics,https://example.com/job/431,Job_431_USR-004.pdf,Review offer details
+432,PT Bank Rakyat Indonesia (Persero) Tbk,Product Management,In Progress,FGD/LGD,2026-10-15,Glints,https://example.com/job/432,Job_432_USR-005.pdf,Prepare interview answers
+433,PT Samsung Electronics Indonesia,Management Trainee,Done,Hired,2026-08-19,LinkedIn,https://example.com/job/433,Job_433_USR-006.pdf,Offer accepted
+434,PT HM Sampoerna Tbk,Sales Planning Analyst,Rejected,FGD/LGD,2026-10-15,Deals,https://example.com/job/434,Job_434_USR-007.pdf,Application not selected
+435,PT Samsung Electronics Indonesia,Market Research Analyst,Prepare,Administration,2026-10-05,Company Web,https://example.com/job/435,Job_435_USR-001.pdf,Review job description
+436,PT Bank CIMB Niaga Tbk,Business Analyst,Rejected,Case Study,2026-08-23,Other,https://example.com/job/436,Job_436_USR-002.pdf,Rejected after screening
+437,PT Akulaku Silvrr Indonesia,Management Trainee,In Progress,Assessment,2026-09-30,Deals,https://example.com/job/437,Job_437_USR-003.pdf,Follow up after selection stage
+438,PT Tokopedia,Market Research Analyst,Done,Hired,2026-09-28,Kalibrr,https://example.com/job/438,Job_438_USR-004.pdf,Keep record for future reference
+439,PT Telkom Indonesia (Persero) Tbk,Pricing Analyst,In Progress,Final Interview,2026-08-11,Other,https://example.com/job/439,Job_439_USR-005.pdf,Complete assessment preparation
+440,PT HM Sampoerna Tbk,CRM Analyst,Done,Hired,2026-08-29,Instagram,https://example.com/job/440,Job_440_USR-006.pdf,Onboarding preparation
+441,PT Kalbe Farma Tbk,Product Marketing,In Progress,User Interview,2026-08-24,Jobstreet,https://example.com/job/441,Job_441_USR-007.pdf,Waiting for interview schedule
+442,PT Astra International Tbk,Commercial Planning,Prepare,Administration,2026-08-11,Company Web,https://example.com/job/442,Job_442_USR-001.pdf,Tailor CV to vacancy
+443,PT Telkom Akses,Growth Marketing,Prepare,Administration,2026-09-27,Other,https://example.com/job/443,Job_443_USR-002.pdf,Complete application materials
+444,PT BFI Finance Indonesia Tbk,Customer Insight Analyst,In Progress,HR Interview,2026-08-02,Glints,https://example.com/job/444,Job_444_USR-003.pdf,Prepare interview answers
+445,PT Bank Tabungan Negara (Persero) Tbk,Market Research Analyst,Prepare,Administration,2026-08-16,Company Web,https://example.com/job/445,Job_445_USR-004.pdf,Prepare CV and cover letter
+446,PT Bank Danamon Indonesia Tbk,Management Trainee,Done,Hired,2026-09-09,Kalibrr,https://example.com/job/446,Job_446_USR-005.pdf,Offer accepted
+447,PT Bank Tabungan Negara (Persero) Tbk,Customer Insight Analyst,Done,Hired,2026-08-06,Deals,https://example.com/job/447,Job_447_USR-006.pdf,Onboarding preparation
+448,PT Bank Mandiri (Persero) Tbk,Marketing Analyst,In Progress,HR Interview,2026-09-05,Jobstreet,https://example.com/job/448,Job_448_USR-007.pdf,Prepare interview answers
+449,PT Microsoft Indonesia,Product Marketing,Rejected,FGD/LGD,2026-10-10,Talentics,https://example.com/job/449,Job_449_USR-001.pdf,Rejected after screening
+450,PT GoTo Gojek Tokopedia Tbk,Business Analyst,Done,Hired,2026-09-30,Deals,https://example.com/job/450,Job_450_USR-002.pdf,Keep record for future reference
+451,PT Unilever Indonesia Tbk,Partnership Analyst,Rejected,User Interview,2026-08-20,Jobstreet,https://example.com/job/451,Job_451_USR-003.pdf,Rejected after assessment
+452,PT HM Sampoerna Tbk,Customer Insight Analyst,Offer,Offering,2026-10-02,LinkedIn,https://example.com/job/452,Job_452_USR-004.pdf,Review offer details
+453,PT L'Oréal Indonesia,Commercial Planning,Rejected,Assessment,2026-09-28,Company Web,https://example.com/job/453,Job_453_USR-005.pdf,Keep as learning reference
+454,PT SeaBank Indonesia,Sales Planning Analyst,Applied,CV Screening,2026-10-09,Glints,https://example.com/job/454,Job_454_USR-006.pdf,Waiting for CV screening
+455,PT Ernst & Young Indonesia,Commercial Planning,In Progress,User Interview,2026-08-09,Company Web,https://example.com/job/455,Job_455_USR-007.pdf,Waiting for interview schedule
+456,PT Telkom Akses,Growth Marketing,In Progress,Final Interview,2026-08-24,Glints,https://example.com/job/456,Job_456_USR-001.pdf,Complete assessment preparation
+457,PT Astra Daihatsu Motor,Business Process Analyst,Prepare,Administration,2026-08-23,LinkedIn,https://example.com/job/457,Job_457_USR-002.pdf,Review job description
+458,PT Shopee International Indonesia,Brand Management,In Progress,FGD/LGD,2026-08-27,Jobstreet,https://example.com/job/458,Job_458_USR-003.pdf,Waiting for interview schedule
+459,PT Adira Dinamika Multi Finance Tbk,Data Analyst,Applied,CV Screening,2026-08-30,Deals,https://example.com/job/459,Job_459_USR-004.pdf,Application sent via portal
+460,PT Bank Tabungan Negara (Persero) Tbk,Growth Marketing,Prepare,Administration,2026-08-01,Talentics,https://example.com/job/460,Job_460_USR-005.pdf,Complete application materials
+461,PT Samsung Electronics Indonesia,Pricing Analyst,Offer,Offering,2026-08-18,LinkedIn,https://example.com/job/461,Job_461_USR-006.pdf,Review offer details
+462,PT Bank Danamon Indonesia Tbk,Corporate Planning,Prepare,Administration,2026-08-11,LinkedIn,https://example.com/job/462,Job_462_USR-007.pdf,Prepare CV and cover letter
+463,PT Paragon Technology and Innovation,Business Process Analyst,Rejected,FGD/LGD,2026-10-06,Instagram,https://example.com/job/463,Job_463_USR-001.pdf,Rejected after assessment
+464,PT Bank Rakyat Indonesia (Persero) Tbk,Business Process Analyst,Done,Hired,2026-09-02,LinkedIn,https://example.com/job/464,Job_464_USR-002.pdf,Offer accepted
+465,PT Paragon Technology and Innovation,Market Research Analyst,Prepare,Administration,2026-08-07,Talentics,https://example.com/job/465,Job_465_USR-003.pdf,Prepare CV and cover letter
+466,PT IBM Indonesia,Marketing Communication,Prepare,Administration,2026-08-24,Kalibrr,https://example.com/job/466,Job_466_USR-004.pdf,Tailor CV to vacancy
+467,PT Bank Rakyat Indonesia (Persero) Tbk,Business Development,In Progress,Assessment,2026-09-20,Kalibrr,https://example.com/job/467,Job_467_USR-005.pdf,Prepare for next selection stage
+468,PT Samsung Electronics Indonesia,Data Analyst,Applied,CV Screening,2026-09-03,Other,https://example.com/job/468,Job_468_USR-006.pdf,Application sent via portal
+469,PT Bank Permata Tbk,Strategy Analyst,In Progress,HR Interview,2026-09-17,Instagram,https://example.com/job/469,Job_469_USR-007.pdf,Complete assessment preparation
+470,PT Astra International Tbk,Corporate Planning,Rejected,HR Interview,2026-09-10,Company Web,https://example.com/job/470,Job_470_USR-001.pdf,Rejected after screening
+471,PT HM Sampoerna Tbk,Brand Management,Prepare,Administration,2026-10-05,Other,https://example.com/job/471,Job_471_USR-002.pdf,Prepare CV and cover letter
+472,PT Danone Indonesia,Performance Marketing,Rejected,CV Screening,2026-08-12,Jobstreet,https://example.com/job/472,Job_472_USR-003.pdf,Rejected after screening
+473,PT Bank Mandiri (Persero) Tbk,Business Process Analyst,Done,Hired,2026-10-12,LinkedIn,https://example.com/job/473,Job_473_USR-004.pdf,Successfully hired
+474,PT Yamaha Indonesia Motor Manufacturing,Data Analyst,In Progress,User Interview,2026-09-20,Company Web,https://example.com/job/474,Job_474_USR-005.pdf,Waiting for interview schedule
+475,PT Bank CIMB Niaga Tbk,Product Management,Applied,CV Screening,2026-08-09,Deals,https://example.com/job/475,Job_475_USR-006.pdf,Waiting for recruiter update
+476,PT Google Indonesia,Strategy Analyst,In Progress,FGD/LGD,2026-09-05,Other,https://example.com/job/476,Job_476_USR-007.pdf,Prepare interview answers
+477,PT Honda Prospect Motor,Digital Marketing,Rejected,HR Interview,2026-08-02,Instagram,https://example.com/job/477,Job_477_USR-001.pdf,Rejected after assessment
+478,PT Deloitte Konsultan Indonesia,Business Analyst,Applied,CV Screening,2026-08-27,Company Web,https://example.com/job/478,Job_478_USR-002.pdf,Application submitted
+479,PT Danone Indonesia,Customer Insight Analyst,In Progress,Assessment,2026-09-21,Company Web,https://example.com/job/479,Job_479_USR-003.pdf,Waiting for interview schedule
+480,PT Astra Otoparts Tbk,Business Analyst,In Progress,User Interview,2026-09-05,Deals,https://example.com/job/480,Job_480_USR-004.pdf,Follow up after selection stage
+481,PT Indosat Tbk,Brand Management,In Progress,User Interview,2026-08-24,Company Web,https://example.com/job/481,Job_481_USR-005.pdf,Prepare interview answers
+482,PT Deloitte Konsultan Indonesia,Pricing Analyst,Rejected,Assessment,2026-10-06,LinkedIn,https://example.com/job/482,Job_482_USR-006.pdf,Rejected after assessment
+483,PT Toyota Motor Manufacturing Indonesia,Sales Planning Analyst,In Progress,User Interview,2026-08-20,Talentics,https://example.com/job/483,Job_483_USR-007.pdf,Follow up after selection stage
+484,PT Bank Mandiri (Persero) Tbk,Digital Marketing,In Progress,User Interview,2026-09-28,Glints,https://example.com/job/484,Job_484_USR-001.pdf,Prepare interview answers
+485,PT Home Credit Indonesia,Business Analyst,Rejected,Assessment,2026-10-07,Talentics,https://example.com/job/485,Job_485_USR-002.pdf,Rejected after assessment
+486,PT Amartha Mikro Fintek,Business Analyst,In Progress,HR Interview,2026-08-16,Kalibrr,https://example.com/job/486,Job_486_USR-003.pdf,Follow up after selection stage
+487,PT Tokopedia,Product Management,Rejected,Case Study,2026-10-14,Talentics,https://example.com/job/487,Job_487_USR-004.pdf,Rejected after assessment
+488,PT Bank Permata Tbk,Brand Management,Applied,CV Screening,2026-08-04,Jobstreet,https://example.com/job/488,Job_488_USR-005.pdf,Waiting for CV screening
+489,PT BFI Finance Indonesia Tbk,Operations Analyst,Prepare,Administration,2026-08-29,Deals,https://example.com/job/489,Job_489_USR-006.pdf,Review job description
+490,PT KPMG Advisory Indonesia,Business Process Analyst,Done,Hired,2026-10-05,Glints,https://example.com/job/490,Job_490_USR-007.pdf,Offer accepted
+491,PT Adira Dinamika Multi Finance Tbk,CRM Analyst,In Progress,Case Study,2026-09-19,Kalibrr,https://example.com/job/491,Job_491_USR-001.pdf,Prepare for next selection stage
+492,PT Kalbe Farma Tbk,Product Management,Offer,Offering,2026-09-07,Glints,https://example.com/job/492,Job_492_USR-002.pdf,Prepare onboarding documents
+493,PT Bank Negara Indonesia (Persero) Tbk,Data Analyst,Rejected,CV Screening,2026-08-31,Talentics,https://example.com/job/493,Job_493_USR-003.pdf,Application not selected
+494,PT Mayora Indah Tbk,Marketing Communication,Rejected,Assessment,2026-09-05,Instagram,https://example.com/job/494,Job_494_USR-004.pdf,Rejected after screening
+495,PT Telkom Akses,Partnership Analyst,Rejected,CV Screening,2026-09-15,Instagram,https://example.com/job/495,Job_495_USR-005.pdf,Application not selected
+496,PT Bank Negara Indonesia (Persero) Tbk,Project Management,Prepare,Administration,2026-08-27,Instagram,https://example.com/job/496,Job_496_USR-006.pdf,Review job description
+497,PT Bank Permata Tbk,Growth Marketing,Prepare,Administration,2026-09-23,Company Web,https://example.com/job/497,Job_497_USR-007.pdf,Complete application materials
+498,PT Bank Negara Indonesia (Persero) Tbk,Management Trainee,Prepare,Administration,2026-08-22,Glints,https://example.com/job/498,Job_498_USR-001.pdf,Complete application materials
+499,PT Bank CIMB Niaga Tbk,Market Research Analyst,In Progress,Final Interview,2026-09-09,Other,https://example.com/job/499,Job_499_USR-002.pdf,Prepare for next selection stage
+500,PT Bank Permata Tbk,CRM Analyst,In Progress,Case Study,2026-08-06,Kalibrr,https://example.com/job/500,Job_500_USR-003.pdf,Waiting for interview schedule

@@ -1,0 +1,30 @@
+# Dependencies
+/node_modules
+
+# Next.js
+/.next/
+/out/
+/build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Tooling
+/coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Deployment
+.vercel/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# macOS
+.DS_Store
+.next/
+*.png
