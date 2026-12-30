@@ -55,9 +55,10 @@ type Application = {
   source: string;
   link: string;
   file: string;
+  filePath: string;
   notes: string;
 };
-type ApplicationRecord = Omit<Application, "no" | "link" | "file" | "notes"> & { user_id: string; link: string | null; file: string | null; notes: string | null };
+type ApplicationRecord = Omit<Application, "no" | "link" | "file" | "filePath" | "notes"> & { user_id: string; link: string | null; file: string | null; notes: string | null };
 type Language = "id" | "en";
 type SortKey = keyof Application;
 
@@ -94,9 +95,19 @@ function urgencyLabel(key: string, language: Language) {
   return labels[key][language === "id" ? 0 : 1];
 }
 function displayLabel(value: string, language: Language, map: Record<string, { id: string; en: string }>) { return map[value]?.[language] ?? value; }
+function fileStorageErrorMessage(message: string, language: Language) {
+  if (!message.toLowerCase().includes("bucket not found")) return message;
+  return language === "id"
+    ? "Bucket application-files belum dibuat. Jalankan migration supabase/migrations/20261002000000_application_files_storage.sql di Supabase SQL Editor, lalu coba lagi."
+    : "The application-files bucket is missing. Run supabase/migrations/20261002000000_application_files_storage.sql in the Supabase SQL Editor, then try again.";
+}
 function applicationFromRecord(row: ApplicationRecord): Application {
   const { user_id: _userId, ...application } = row;
-  return { ...application, no: String(row.legacy_no ?? row.id), link: row.link ?? "", file: row.file ?? "", notes: row.notes ?? "" };
+  const filePath = row.file?.startsWith(`${row.user_id}/`) ? row.file : "";
+  const fileName = filePath
+    ? filePath.split("/").pop()?.replace(/^[\da-f-]{36}-/i, "") ?? filePath
+    : row.file ?? "";
+  return { ...application, no: String(row.legacy_no ?? row.id), link: row.link ?? "", file: fileName, filePath, notes: row.notes ?? "" };
 }
 
 export default function Dashboard() {
@@ -204,14 +215,95 @@ export default function Dashboard() {
   const pageSize = 10;
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const pageRows = filtered.slice((page - 1) * pageSize, page * pageSize);
-  const overdue = applications.filter((application) => daysFromToday(application.deadline) < 0 && !["Done", "Rejected"].includes(application.status));
+    const overdue = applications.filter((application) => daysFromToday(application.deadline) < 0 && !["Done", "Rejected"].includes(application.status));
   const nextWeek = applications.filter((application) => daysFromToday(application.deadline) >= 0 && daysFromToday(application.deadline) <= 7).sort((a, b) => a.deadline.localeCompare(b.deadline));
   const stageLeader = processData.reduce((best, item) => item.count > best.count ? item : best, processData[0] ?? { process: "CV Screening", count: 0, color: colors[0] });
 
   function sortBy(key: SortKey) { setSort((current) => ({ key, direction: current.key === key && current.direction === "asc" ? "desc" : "asc" })); setPage(1); }
   async function updateApplication(no: string, field: "status" | "process", value: string) { const target = applications.find((application) => application.no === no); if (!target) return; const { error } = await createSupabaseClient().from("applications").update({ [field]: value }).eq("id", target.id); if (error) setDataError(error.message); else { setDataError(""); setApplications((current) => current.map((application) => application.id === target.id ? { ...application, [field]: value } : application)); } }
   function exportData() { const csv = Papa.unparse(filtered); const blob = new Blob([csv], { type: "text/csv;charset=utf-8" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = "jobflow-applications.csv"; anchor.click(); URL.revokeObjectURL(url); }
-  async function saveForm(event: React.FormEvent<HTMLFormElement>) { event.preventDefault(); if (!userId) return; const form = new FormData(event.currentTarget); const payload = { user_id: userId, company: String(form.get("company")).trim(), role: String(form.get("role")).trim(), status: String(form.get("status")), process: String(form.get("process")), deadline: String(form.get("deadline")), source: String(form.get("source")), link: String(form.get("link") ?? "") || null, file: String(form.get("file") ?? "") || null, notes: String(form.get("notes") ?? "") || null }; const supabase = createSupabaseClient(); const result = editing ? await supabase.from("applications").update(payload).eq("id", editing.id).select("*").single() : await supabase.from("applications").insert(payload).select("*").single(); if (result.error || !result.data) { setDataError(result.error?.message ?? "Could not save application."); return; } const saved = applicationFromRecord(result.data as ApplicationRecord); setApplications((current) => editing ? current.map((application) => application.id === saved.id ? saved : application) : [saved, ...current]); setDataError(""); setFormOpen(false); setEditing(null); }
+  async function saveForm(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!userId) return;
+
+    const form = new FormData(event.currentTarget);
+    const selectedFile = form.get("file");
+    const supabase = createSupabaseClient();
+    let uploadedPath: string | null = null;
+
+    if (selectedFile instanceof File && selectedFile.size > 0) {
+      const extension = selectedFile.name.split(".").pop()?.toLowerCase() ?? "";
+      const contentTypes: Record<string, string> = {
+        pdf: "application/pdf",
+        jpeg: "image/jpeg",
+        jpg: "image/jpeg",
+        png: "image/png",
+      };
+      const contentType = contentTypes[extension];
+      if (!contentType || (selectedFile.type && selectedFile.type !== contentType)) {
+        setDataError(language === "id"
+          ? "Format file harus PDF, JPEG, JPG, atau PNG."
+          : "File must be PDF, JPEG, JPG, or PNG.");
+        return;
+      }
+
+      const safeName = selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      uploadedPath = `${userId}/${crypto.randomUUID()}-${safeName}`;
+      const { error } = await supabase.storage.from("application-files").upload(uploadedPath, selectedFile, { contentType });
+      if (error) {
+        setDataError(fileStorageErrorMessage(error.message, language));
+        return;
+      }
+    }
+
+    const payload = {
+      user_id: userId,
+      company: String(form.get("company")).trim(),
+      role: String(form.get("role")).trim(),
+      status: String(form.get("status")),
+      process: String(form.get("process")),
+      deadline: String(form.get("deadline")),
+      source: String(form.get("source")),
+      link: String(form.get("link") ?? "") || null,
+      file: uploadedPath ?? editing?.filePath ?? editing?.file ?? null,
+      notes: String(form.get("notes") ?? "") || null,
+    };
+    const result = editing
+      ? await supabase.from("applications").update(payload).eq("id", editing.id).select("*").single()
+      : await supabase.from("applications").insert(payload).select("*").single();
+    if (result.error || !result.data) {
+      if (uploadedPath) await supabase.storage.from("application-files").remove([uploadedPath]);
+      setDataError(result.error?.message ?? "Could not save application.");
+      return;
+    }
+
+    if (uploadedPath && editing?.filePath) {
+      await supabase.storage.from("application-files").remove([editing.filePath]);
+    }
+    const saved = applicationFromRecord(result.data as ApplicationRecord);
+    setApplications((current) => editing
+      ? current.map((application) => application.id === saved.id ? saved : application)
+      : [saved, ...current]);
+    setDataError("");
+    setFormOpen(false);
+    setEditing(null);
+  }
+  async function openAttachment(path: string) {
+    if (!userId || !path.startsWith(`${userId}/`)) return;
+    const previewWindow = window.open("about:blank", "_blank");
+    if (!previewWindow) {
+      setDataError(language === "id" ? "Izinkan pop-up untuk membuka preview file." : "Allow pop-ups to preview this file.");
+      return;
+    }
+    previewWindow.opener = null;
+    const { data, error } = await createSupabaseClient().storage.from("application-files").createSignedUrl(path, 60);
+    if (error || !data?.signedUrl) {
+      previewWindow.close();
+      setDataError(error ? fileStorageErrorMessage(error.message, language) : "Could not open attachment.");
+      return;
+    }
+    previewWindow.location.replace(data.signedUrl);
+  }
   async function deleteApplication(no: string) { const target = applications.find((application) => application.no === no); if (!target) return; const { error } = await createSupabaseClient().from("applications").delete().eq("id", target.id); if (error) setDataError(error.message); else { setApplications((current) => current.filter((application) => application.id !== target.id)); setDataError(""); } setDeleteId(null); }
   async function authenticate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -294,9 +386,9 @@ export default function Dashboard() {
       {dataLoading && <div className="table-loading">{language === "id" ? "Memuat data lamaran..." : "Loading applications..."}</div>}
 
       <section className="table-section"><div className="section-heading table-heading"><div><h2>{text.table}</h2><p>{text.tableHint}</p></div><div className="table-actions"><div className="search-wrap"><Search size={15} /><input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder={text.search} /></div><select className="filter-select" value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }}><option value="">{text.allStatuses}</option>{statuses.map((status) => <option key={status} value={status}>{displayLabel(status, language, statusLabels)}</option>)}</select><select className="filter-select source-filter" value={sourceFilter} onChange={(event) => { setSourceFilter(event.target.value); setPage(1); }}><option value="">{text.allSources}</option>{sources.map((source) => <option key={source}>{source}</option>)}</select><div className="columns-wrap"><button className="outline-button" onClick={() => setColumnsOpen((value) => !value)}><Columns3 size={14} /> {text.columns}</button>{columnsOpen && <div className="columns-menu">{Object.keys(visibleColumns).map((column) => <label key={column}><input type="checkbox" checked={visibleColumns[column]} onChange={() => setVisibleColumns((current) => ({ ...current, [column]: !current[column] }))} />{column}</label>)}</div>}</div><button className="outline-button export-button" onClick={exportData}><Download size={14} /> {text.export}</button><button className="primary-button" onClick={() => { setEditing(null); setFormOpen(true); }}><Plus size={16} /> {text.add}</button></div></div>
-        <div className="table-wrap"><table><thead><tr>{Object.entries({ company: text.company, role: text.role, status: text.status, process: text.process, deadline: "Deadline", source: text.sourceCol, link: text.link, file: text.file, notes: text.notes }).filter(([key]) => visibleColumns[key]).map(([key, label]) => <th key={key}><button onClick={() => sortBy(key as SortKey)}>{label} {sort.key === key ? sort.direction === "asc" ? <ArrowUp size={11} /> : <ArrowDown size={11} /> : <ChevronDown size={11} />}</button></th>)}<th>{text.action}</th></tr></thead><tbody>{pageRows.map((application) => <tr key={application.no}>{visibleColumns.company && <td className="company-cell">{application.company}</td>}{visibleColumns.role && <td>{application.role}</td>}{visibleColumns.status && <td><select className={`status-select status-${application.status.replace(" ", "-").toLowerCase()}`} value={application.status} onChange={(event) => updateApplication(application.no, "status", event.target.value)}>{statuses.map((status) => <option key={status} value={status}>{displayLabel(status, language, statusLabels)}</option>)}</select></td>}{visibleColumns.process && <td><select className="inline-select" value={application.process} onChange={(event) => updateApplication(application.no, "process", event.target.value)}>{processes.map((process) => <option key={process} value={process}>{displayLabel(process, language, processLabels)}</option>)}</select></td>}{visibleColumns.deadline && <td><span className={`deadline ${urgency(application.deadline)}`}>{application.deadline}</span></td>}{visibleColumns.source && <td>{application.source}</td>}{visibleColumns.link && <td><a href={application.link} target="_blank" rel="noreferrer">↗</a></td>}{visibleColumns.file && <td className="file-cell">{application.file}</td>}{visibleColumns.notes && <td className="notes-cell">{application.notes}</td>}<td><button className="row-menu" onClick={() => { setEditing(application); setFormOpen(true); }} aria-label={text.edit}><MoreHorizontal size={17} /></button></td></tr>)}</tbody></table>{!pageRows.length && <div className="empty-state"><CircleHelp size={20} />{text.empty}</div>}</div><div className="pagination"><span>{text.page} {page} {text.of} {totalPages} · {filtered.length} {text.rows}</span><div><button disabled={page === 1} onClick={() => setPage((value) => value - 1)}><ChevronLeft size={15} /></button>{[...Array(Math.min(5, totalPages))].map((_, index) => <button className={page === index + 1 ? "active" : ""} key={index} onClick={() => setPage(index + 1)}>{index + 1}</button>)}<button disabled={page === totalPages} onClick={() => setPage((value) => value + 1)}><ChevronRight size={15} /></button></div></div></section>
+        <div className="table-wrap"><table><thead><tr>{Object.entries({ company: text.company, role: text.role, status: text.status, process: text.process, deadline: "Deadline", source: text.sourceCol, link: text.link, file: text.file, notes: text.notes }).filter(([key]) => visibleColumns[key]).map(([key, label]) => <th key={key}><button onClick={() => sortBy(key as SortKey)}>{label} {sort.key === key ? sort.direction === "asc" ? <ArrowUp size={11} /> : <ArrowDown size={11} /> : <ChevronDown size={11} />}</button></th>)}<th>{text.action}</th></tr></thead><tbody>{pageRows.map((application) => <tr key={application.no}>{visibleColumns.company && <td className="company-cell">{application.company}</td>}{visibleColumns.role && <td>{application.role}</td>}{visibleColumns.status && <td><select className={`status-select status-${application.status.replace(" ", "-").toLowerCase()}`} value={application.status} onChange={(event) => updateApplication(application.no, "status", event.target.value)}>{statuses.map((status) => <option key={status} value={status}>{displayLabel(status, language, statusLabels)}</option>)}</select></td>}{visibleColumns.process && <td><select className="inline-select" value={application.process} onChange={(event) => updateApplication(application.no, "process", event.target.value)}>{processes.map((process) => <option key={process} value={process}>{displayLabel(process, language, processLabels)}</option>)}</select></td>}{visibleColumns.deadline && <td><span className={`deadline ${urgency(application.deadline)}`}>{application.deadline}</span></td>}{visibleColumns.source && <td>{application.source}</td>}{visibleColumns.link && <td><a href={application.link} target="_blank" rel="noreferrer">↗</a></td>}{visibleColumns.file && <td className="file-cell">{application.filePath ? <button type="button" className="file-link" onClick={() => void openAttachment(application.filePath)}><Eye size={14} /> {application.file}</button> : application.file}</td>}{visibleColumns.notes && <td className="notes-cell">{application.notes}</td>}<td><button className="row-menu" onClick={() => { setEditing(application); setFormOpen(true); }} aria-label={text.edit}><MoreHorizontal size={17} /></button></td></tr>)}</tbody></table>{!pageRows.length && <div className="empty-state"><CircleHelp size={20} />{text.empty}</div>}</div><div className="pagination"><span>{text.page} {page} {text.of} {totalPages} · {filtered.length} {text.rows}</span><div><button disabled={page === 1} onClick={() => setPage((value) => value - 1)}><ChevronLeft size={15} /></button>{[...Array(Math.min(5, totalPages))].map((_, index) => <button className={page === index + 1 ? "active" : ""} key={index} onClick={() => setPage(index + 1)}>{index + 1}</button>)}<button disabled={page === totalPages} onClick={() => setPage((value) => value + 1)}><ChevronRight size={15} /></button></div></div></section>
     </div>
-    {formOpen && <div className="modal-backdrop"><form className="modal" onSubmit={saveForm}><div className="modal-title"><div><span className="eyebrow">{editing ? text.edit : text.add}</span><h2>{editing ? editing.company : text.add}</h2></div><button type="button" className="icon-button" onClick={() => setFormOpen(false)}><X size={17} /></button></div><div className="form-grid"><label>{text.company}<input name="company" required defaultValue={editing?.company} /></label><label>{text.role}<input name="role" required defaultValue={editing?.role} /></label><label>{text.status}<select name="status" defaultValue={editing?.status ?? "Prepare"}>{statuses.map((status) => <option key={status} value={status}>{displayLabel(status, language, statusLabels)}</option>)}</select></label><label>{text.process}<select name="process" defaultValue={editing?.process ?? "Administration"}>{processes.map((process) => <option key={process} value={process}>{displayLabel(process, language, processLabels)}</option>)}</select></label><label>Deadline<input type="date" name="deadline" required defaultValue={editing?.deadline} /></label><label>{text.sourceCol}<select name="source" defaultValue={editing?.source ?? "LinkedIn"}>{sources.map((source) => <option key={source}>{source}</option>)}</select></label><label className="wide">{text.link}<input name="link" type="url" defaultValue={editing?.link} /></label><label className="wide">{text.file}<input name="file" defaultValue={editing?.file} /></label><label className="wide">{text.notes}<textarea name="notes" defaultValue={editing?.notes} /></label></div><div className="modal-actions">{editing && <button type="button" className="danger-button" onClick={() => { setFormOpen(false); setDeleteId(editing.no); }}><Trash2 size={14} /> {text.delete}</button>}<button type="button" className="outline-button" onClick={() => setFormOpen(false)}>{text.cancel}</button><button type="submit" className="primary-button"><Check size={15} /> {text.save}</button></div></form></div>}
+    {formOpen && <div className="modal-backdrop"><form className="modal" onSubmit={saveForm}><div className="modal-title"><div><span className="eyebrow">{editing ? text.edit : text.add}</span><h2>{editing ? editing.company : text.add}</h2></div><button type="button" className="icon-button" onClick={() => setFormOpen(false)}><X size={17} /></button></div><div className="form-grid"><label>{text.company}<input name="company" required defaultValue={editing?.company} /></label><label>{text.role}<input name="role" required defaultValue={editing?.role} /></label><label>{text.status}<select name="status" defaultValue={editing?.status ?? "Prepare"}>{statuses.map((status) => <option key={status} value={status}>{displayLabel(status, language, statusLabels)}</option>)}</select></label><label>{text.process}<select name="process" defaultValue={editing?.process ?? "Administration"}>{processes.map((process) => <option key={process} value={process}>{displayLabel(process, language, processLabels)}</option>)}</select></label><label>Deadline<input type="date" name="deadline" required defaultValue={editing?.deadline} /></label><label>{text.sourceCol}<select name="source" defaultValue={editing?.source ?? "LinkedIn"}>{sources.map((source) => <option key={source}>{source}</option>)}</select></label><label className="wide">{text.link}<input name="link" type="url" defaultValue={editing?.link} /></label><label className="wide">{text.file}<input name="file" type="file" accept=".pdf,.jpeg,.jpg,.png,application/pdf,image/jpeg,image/png" /><small>PDF, JPEG, JPG, PNG</small>{editing?.filePath && <button type="button" className="file-link" onClick={() => void openAttachment(editing.filePath)}>{editing.file}</button>}</label><label className="wide">{text.notes}<textarea name="notes" defaultValue={editing?.notes} /></label></div><div className="modal-actions">{editing && <button type="button" className="danger-button" onClick={() => { setFormOpen(false); setDeleteId(editing.no); }}><Trash2 size={14} /> {text.delete}</button>}<button type="button" className="outline-button" onClick={() => setFormOpen(false)}>{text.cancel}</button><button type="submit" className="primary-button"><Check size={15} /> {text.save}</button></div></form></div>}
     {deleteId && <div className="modal-backdrop"><div className="confirm-modal"><div className="danger-icon"><Trash2 size={19} /></div><h2>{text.confirmDelete}</h2><p>{language === "id" ? "Data yang dihapus tidak dapat dipulihkan." : "Deleted data cannot be recovered."}</p><div className="modal-actions"><button className="outline-button" onClick={() => setDeleteId(null)}>{text.cancel}</button><button className="danger-button" onClick={() => void deleteApplication(deleteId)}>{text.delete}</button></div></div></div>}
   </main>;
 }
